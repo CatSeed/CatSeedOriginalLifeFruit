@@ -1,0 +1,18 @@
+{
+  "header": {
+    "uuid": "c5ea1d4d-93c7-4c41-a64d-cb470b5b1776",
+    "version": [1, 0, 0],
+    "name": "OriginalLifeFruit",
+    "min_engine_version": [1, 18, 0],
+    "description": "生命之果 by CatSeed"
+  },
+  "modules": [
+    {
+      "version": [1, 0, 0],
+      "type": "resources",
+      "description": "生命之果 by CatSeed",
+      "uuid": "1dd3a018-2e14-4065-96eb-0b4b7f5da3c8"
+    }
+  ],
+  "format_version": 1
+}

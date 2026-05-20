@@ -1,0 +1,27 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "originallifefruit:fruit_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "###",
+      "#*#",
+      "###"
+    ],
+    "key": {
+      "#": {
+        "item": "minecraft:speckled_melon"
+      },
+      "*": {
+        "item": "minecraft:beetroot"
+      }
+    },
+    "result": {
+      "item": "originallifefruit:fruit"
+    }
+  }
+}

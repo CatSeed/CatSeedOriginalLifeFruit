@@ -1,0 +1,12 @@
+{
+  "eat_fruit": {
+    "category": "music",
+    "min_distance": 100.0,
+    "sounds": [
+      {
+        "name": "sounds/eat_fruit",
+        "load_on_low_memory": true
+      }
+    ]
+  }
+}

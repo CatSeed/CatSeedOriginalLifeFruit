@@ -1,0 +1,9 @@
+{
+  "category": [
+    {
+      "name": "catseed_originallifefruit",
+      "labelText": "itemCategory.name.catseed_originallifefruit",
+      "icon": "textures/items/CatSeedOriginalLifeFruit_fruit"
+    }
+  ]
+}
