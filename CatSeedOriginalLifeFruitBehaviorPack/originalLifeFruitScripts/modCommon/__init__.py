@@ -13,3 +13,6 @@ ModClientSystemName = 'OriginalLifeFruitClientSystem'
 ModClientSystemPath = 'originalLifeFruitScripts.modClient.OriginalLifeFruitClientSystem'
 
 ItemFruit = "originallifefruit:fruit"
+
+EventClientOpenIntensifyUI = "OriginalLifeFruit:EventClientOpenIntensifyUI"
+EventServerUpgrade = "OriginalLifeFruit:EventServerUpgrade"

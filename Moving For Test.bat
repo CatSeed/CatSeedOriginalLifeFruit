@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 
 :: ==========================================
 :: 这里改为设置你的包名前缀
-set "PROJECT_PREFIX=CatSeedAttrFruit"
+set "PROJECT_PREFIX=CatSeedOriginalLifeFruit"
 :: ==========================================
 
 :: Set the base AddOn directory
