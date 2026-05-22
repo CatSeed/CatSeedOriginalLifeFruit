@@ -4,6 +4,9 @@
   "texture_data": {
     "originallifefruit:fruit": {
       "textures": "textures/items/CatSeedOriginalLifeFruit_fruit"
+    },
+    "originallifefruit:fade_fruit": {
+      "textures": "textures/items/CatSeedOriginalLifeFruit_fade_fruit"
     }
   }
 }

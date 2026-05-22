@@ -49,7 +49,7 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
         itemDict = compItem.GetPlayerItem(self.enum.ItemPosType.CARRIED, 0, False)
 
         should_show = False
-        if is_sneaking and itemDict and itemDict.get("newItemName") == modCommon.ItemFruit:
+        if is_sneaking and itemDict and itemDict.get("newItemName") in (modCommon.ItemFruit, modCommon.ItemFadeFruit):
             should_show = True
 
         if should_show != self.hud_visible:

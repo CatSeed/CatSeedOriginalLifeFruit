@@ -1,3 +1,4 @@
 item.originallifefruit:fruit.name=生命之果
+item.originallifefruit:fade_fruit.name=褪命之果
 itemCategory.name.catseed_originallifefruit=生命之果组件
 craftingScreen.tab.catseed_originallifefruit=生命之果组件

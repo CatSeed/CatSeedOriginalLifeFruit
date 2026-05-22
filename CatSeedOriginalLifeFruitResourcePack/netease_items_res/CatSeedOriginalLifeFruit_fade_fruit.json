@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "originallifefruit:fade_fruit"
+    },
+
+    "components": {
+      "minecraft:icon": "originallifefruit:fade_fruit",
+      "minecraft:use_animation": "eat",
+      "minecraft:render_offsets": "apple"
+    }
+  }
+}
