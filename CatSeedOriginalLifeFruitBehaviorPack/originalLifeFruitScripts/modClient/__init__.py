@@ -23,6 +23,7 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
         self.hud_visible = False
         self.compFactory = clientApi.GetEngineCompFactory()
         self.enum = clientApi.GetMinecraftEnum()
+        self.tick_count = 0
 
     @staticmethod
     def onUiInit(_):
@@ -34,6 +35,10 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
                              "originalLifeFruitScripts.modClient.ui.HUD.HUD", "OriginalLifeFruitButtonHUD.main")
 
     def onTick(self):
+        self.tick_count += 1
+        if self.tick_count % 3 != 0:
+            return
+
         playerId = clientApi.GetLocalPlayerId()
         if not playerId: return
 
