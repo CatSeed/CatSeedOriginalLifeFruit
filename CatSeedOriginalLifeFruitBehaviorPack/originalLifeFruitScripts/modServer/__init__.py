@@ -28,7 +28,20 @@ class OriginalLifeFruitServerSystem(serverApi.GetServerSystemCls(), object):
         self.ListenForEvent(Namespace, SystemName, "ServerItemTryUseEvent", self, self.onTryUseItem)
         self.ListenForEvent(Namespace, SystemName, "ServerChatEvent", self, self.onChat)
         self.ListenForEvent(modCommon.ModName, modCommon.ModClientSystemName, modCommon.EventServerUpgrade, self, self.onUpgrade)
+        self.ListenForEvent(modCommon.ModName, modCommon.ModClientSystemName, modCommon.EventClientClickHUD, self, self.onClickHUD)
         self.registerIntensify()
+
+    def onClickHUD(self, event):
+        playerId = event.get('playerId')
+        if not playerId: return
+        compItem = compFactory.CreateItem(playerId)
+        itemDict = compItem.GetPlayerItem(enum.ItemPosType.CARRIED, 0, True)
+        if itemDict and itemDict.get("newItemName") == modCommon.ItemFruit:
+            level, chance = self._getLevelAndChance(itemDict)
+            self.NotifyToClient(playerId, modCommon.EventClientOpenIntensifyUI, {
+                'slot': 0,
+                'infoData': {'level': level, 'count': itemDict.get('count', 1), 'chance': chance}
+            })
 
     @staticmethod
     def _getNbtValue(val, defVal):

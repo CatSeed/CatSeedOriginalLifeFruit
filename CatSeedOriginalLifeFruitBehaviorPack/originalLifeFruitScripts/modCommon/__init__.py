@@ -16,3 +16,4 @@ ItemFruit = "originallifefruit:fruit"
 
 EventClientOpenIntensifyUI = "OriginalLifeFruit:EventClientOpenIntensifyUI"
 EventServerUpgrade = "OriginalLifeFruit:EventServerUpgrade"
+EventClientClickHUD = "OriginalLifeFruit:EventClientClickHUD"
