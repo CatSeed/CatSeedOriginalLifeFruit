@@ -1,0 +1,18 @@
+{
+  "item": "originallifefruit:helpbook",
+  "title1": "§a生命之果 · 指南",
+  "title2": "§2极限生存的奥秘",
+  "content": "欢迎来到《生命之果》的世界！\n\n请点击右侧目录，\n深入探索关于果实强化与\n极限生存的一切机制。",
+  "titleArea": {
+    "offset": [
+      0,
+      6
+    ],
+    "textSize1": 10,
+    "textSize2": 8,
+    "padding": 6
+  },
+  "pageConfig": {
+    "subtitle": "§a生命之果 · 指南"
+  }
+}

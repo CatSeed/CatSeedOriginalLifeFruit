@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "originallifefruit:helpbook",
+      "register_to_create_menu": true,
+      "category": "catseed_originallifefruit"
+    },
+    "components": {
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "main",
+  "icon": "textures/items/book_normal",
+  "title": "模组机制",
+  "pages": [
+    {
+      "type": "tableRecipePage",
+      "subtitle": "§l§6生命之果",
+      "content": "§a极其珍贵的果实§r\n\n直接食用有几率永久提升你的生命上限。\n10％的几率生效。",
+      "recipeId": "originallifefruit:fruit",
+      "aux": 0,
+      "info": "生命之果"
+    },
+    {
+      "type": "textPage",
+      "subtitle": "§l§6生命果强化",
+      "content": "嫌原味加成太低？那就强化！\n\n§l如何强化：§r\n主手拿着果实，§a潜行§r即可打开强化界面。\n\n§l强化机制：§r\n每次强化需要消耗烈焰粉。\n等级越高成功几率越高，如果强化等级超过10级，则每个等级会额外多加1颗生命值。"
+    },
+    {
+      "type": "tableRecipePage",
+      "subtitle": "§l§5褪命之果",
+      "content": "§5食用后，将必定扣除你的生命上限。\n(最低只会扣至1颗心)",
+      "recipeId": "originallifefruit:fade_fruit",
+      "aux": 0,
+      "info": "褪命之果"
+    },
+    {
+      "type": "textPage",
+      "subtitle": "§l§5褪命果强化",
+      "content": "§l核心机制：§r\n褪命之果也支持强化，且每一次成功率都被锁定为 §2100％§r！\n\n强化等级越高的褪命果，吃下后扣除的生命上限就越多。"
+    }
+  ]
+}

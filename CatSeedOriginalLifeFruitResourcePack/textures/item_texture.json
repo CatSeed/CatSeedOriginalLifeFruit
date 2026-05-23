@@ -7,6 +7,9 @@
     },
     "originallifefruit:fade_fruit": {
       "textures": "textures/items/CatSeedOriginalLifeFruit_fade_fruit"
+    },
+    "originallifefruit:helpbook": {
+      "textures": "textures/items/book_normal"
     }
   }
 }
