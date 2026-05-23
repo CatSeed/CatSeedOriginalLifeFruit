@@ -114,9 +114,9 @@ class OriginalLifeFruitServerSystem(serverApi.GetServerSystemCls(), object):
                     addHealth = (int(2 * (level - 10)) + 2 if level > 10 else 2)
                     compAttr.SetAttrMaxValue(enum.AttrType.HEALTH, maxHealth + addHealth)
                     compFactory.CreateGame(playerId).SetOneTipMessage(playerId,
-                        "§a[强化生命之果] 成功！增加了 {} 颗心！ 当前生命上限: {} 颗心".format(int(addHealth/2), int((maxHealth + addHealth)/2)))
+                        "§a[生命之果] 成功！增加了 {} 颗心！ 当前生命上限: {} 颗心".format(int(addHealth/2), int((maxHealth + addHealth)/2)))
                 else:
-                    compFactory.CreateGame(playerId).SetOneTipMessage(playerId, "§c[强化生命之果] 失败！未获得任何效果。")
+                    compFactory.CreateGame(playerId).SetOneTipMessage(playerId, "§c[生命之果] 失败！未获得任何效果。")
             elif is_fade_fruit:
                 deductHealth = (level + 1) * 2
                 newHealth = max(2.0, maxHealth - deductHealth)
