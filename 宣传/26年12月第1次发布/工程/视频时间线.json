@@ -1,0 +1,172 @@
+{
+ "file": "最终视频\\生命之果_宣传视频_1920x1080.mp4",
+ "duration": 64.35,
+ "bytes": 18928140,
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "video_kbps_limit": 4300,
+ "music": "Juhani Junkala — Level 1",
+ "music_selection": {
+  "file": "Level_1_CC0_128kbps.ogg",
+  "credit": "Juhani Junkala — Level 1",
+  "source": "https://opengameart.org/content/5-chiptunes-action",
+  "license": "CC0，随曲作者声明见来源目录",
+  "reason": "开头直接起拍，短促的合成器音色适合心跳和像素星光，鼓点用于衔接配方与强化操作。无歌词，便于读清概率和消耗。"
+ },
+ "timeline": [
+  {
+   "key": "a",
+   "source": "orchard",
+   "start": 0.0,
+   "title": "生命之果"
+  },
+  {
+   "key": "b",
+   "source": "guide",
+   "start": 4.6,
+   "title": "翻开指南，合成生命之果",
+   "trim": [
+    1.0,
+    6.5
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "c",
+   "source": "pair",
+   "start": 9.8,
+   "title": "吃下红果，有机会永久加心",
+   "trim": [
+    1.1,
+    6.3
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "d",
+   "source": "CARD_LIFE",
+   "start": 14.7,
+   "title": null,
+   "trim": [
+    0,
+    5.3
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "e",
+   "source": "guide",
+   "start": 19.7,
+   "title": "换成发酵蛛眼，合成褪命之果",
+   "trim": [
+    10.6,
+    16.9
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "f",
+   "source": "pair",
+   "start": 25.7,
+   "title": "只留一颗心，敢试试吗？",
+   "trim": [
+    13.3,
+    16.0
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "g",
+   "source": "level",
+   "start": 28.1,
+   "title": "拿着果实潜行",
+   "trim": [
+    2,
+    7.2
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "h",
+   "source": "level",
+   "start": 33.0,
+   "title": "先看数量，再点强化",
+   "trim": [
+    8.1,
+    14.2
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "i",
+   "source": "level",
+   "start": 38.8,
+   "title": "两颗果实，消耗两个烈焰粉",
+   "trim": [
+    14.25,
+    19.65
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "j",
+   "source": "level",
+   "start": 43.9,
+   "title": "紫果强化必定成功",
+   "trim": [
+    21.25,
+    26.3
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "k",
+   "source": "level",
+   "start": 48.65,
+   "title": "材料不够，先看还缺多少",
+   "trim": [
+    26.35,
+    31.25
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "l",
+   "source": "CARD_CMD",
+   "start": 53.25,
+   "title": null,
+   "trim": [
+    0,
+    6
+   ],
+   "speed": 1,
+   "crop": null
+  },
+  {
+   "key": "m",
+   "source": "CARD_OUTRO",
+   "start": 58.95,
+   "title": null,
+   "trim": [
+    0,
+    5.4
+   ],
+   "speed": 1,
+   "crop": null
+  }
+ ],
+ "rule": "trim / crop / scale / speed-up by dropping frames only; no interpolation, no generated imagery"
+}

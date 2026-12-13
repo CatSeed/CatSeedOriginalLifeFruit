@@ -1,0 +1,104 @@
+{
+  "_说明": "所有物料从这里取项目信息；空字符串表示还没填。改完重新运行 compose / edit_video 即可。",
+  "mod": {
+    "name": "生命之果",
+    "title_lines": [
+      "生命",
+      "之果"
+    ],
+    "tagline": "吃下果实，突破十颗心",
+    "subtitle": "红果加心，紫果减心",
+    "version": "1.0.0",
+    "id": "OriginalLifeFruit",
+    "entry": "手持果实潜行，点强化按钮或按使用键",
+    "keywords": [
+      "生存",
+      "生命上限",
+      "强化"
+    ]
+  },
+  "release": {
+    "year": 2026,
+    "month": 12,
+    "index": 1,
+    "label": "2026年12月更新",
+    "dir": "26年12月第1次发布",
+    "is_new_work": false
+  },
+  "author": "种子猫",
+  "feedback": {
+    "qq": "1040370493",
+    "bilibili": "让种子发芽poi"
+  },
+  "brand": {
+    "banner_from": "#4DC6F2",
+    "banner_to": "#40F3EC",
+    "badge": "素材/品牌/brand.png",
+    "border": "素材/品牌/pack_icon_边框.png"
+  },
+  "theme": {
+    "red": "#ff7478",
+    "red2": "#cb334d",
+    "bg0": "#302432",
+    "bg1": "#1a171e",
+    "white": "#fff9ea",
+    "muted": "#e8d9ce",
+    "gold": "#ffd66c",
+    "cyan": "#ff898a"
+  },
+  "updates": [
+    "两种果实有了动态贴图",
+    "强化入口显示手中果实，界面可查看预计消耗和库存",
+    "操作员可指定在线玩家重置生命上限",
+    "修复强化时烈焰粉重复扣除的问题"
+  ],
+  "game": {
+    "client_version": "3.10.0.467018",
+    "world": "CatSeedOriginalLifeF开发测试",
+    "mod_name": "OriginalLifeFruit",
+    "server_system": "OriginalLifeFruitServerSystem",
+    "client_system": "OriginalLifeFruitClientSystem",
+    "hud_keys": [],
+    "client_config_keys": [],
+    "demo_mobs": []
+  },
+  "music": {
+    "file": "Level_1_CC0_128kbps.ogg",
+    "credit": "Juhani Junkala — Level 1",
+    "source": "https://opengameart.org/content/5-chiptunes-action",
+    "license": "CC0，随曲作者声明见来源目录",
+    "reason": "开头直接起拍，短促的合成器音色适合心跳和像素星光，鼓点用于衔接配方与强化操作。无歌词，便于读清概率和消耗。"
+  },
+  "video": {
+    "out_name": "生命之果_宣传视频_1920x1080.mp4"
+  },
+  "promo": {
+    "style": {
+      "background": "草地与像素云",
+      "texture": "原版纹理/grass_side_carried.png",
+      "title": "下方居中",
+      "feature": "生命栏"
+    },
+    "hero": [
+      {
+        "name": "生命之果",
+        "file": "模组贴图/CatSeedOriginalLifeFruit_fruit.png"
+      },
+      {
+        "name": "褪命之果",
+        "file": "模组贴图/CatSeedOriginalLifeFruit_fade_fruit.png"
+      }
+    ],
+    "features": [
+      "永久提升生命上限",
+      "两种果实自由合成",
+      "手持潜行即可强化"
+    ],
+    "carousels": [
+      "突破十颗心",
+      "一颗果实，一份粉",
+      "换一种极限生存"
+    ],
+    "cover": "一颗果实能加几颗心？"
+  }
+}

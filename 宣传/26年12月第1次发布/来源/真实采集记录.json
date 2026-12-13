@@ -1,0 +1,149 @@
+{
+ "client": "网易我的世界 3.10.0.467018，Windows 开发客户端",
+ "world": "CatSeedOriginalLifeF开发测试",
+ "mod": "生命之果 1.0.0 / b47008e，68 个文件逐一对比匹配，沿用已冷启动客户端",
+ "capture": "Mod Debug MCP + Windows Graphics Capture 仅录制游戏客户区。原始主镜头 2560×1440，预拍 1920×1080，按每秒 30 帧取样。",
+ "sources": {
+  "orchard": "两颗带临时标记的掉落物实拍，开头等比裁切",
+  "pair": "生命之果与褪命之果手持动画",
+  "level": "潜行点按钮，实点强化两颗红果，切紫果查看缺口",
+  "guide": "使用实持的指南物品数据调用书本入口，实点目录、章节并翻页",
+  "violet": "预拍，未用于成片"
+ },
+ "restore": "恢复初始暂停界面和触控显示。两颗演示用红果与两件临时掉落物清理并回读。背包及原始 11 个烈焰粉、手持栏、维度、位置、模式、生命与上限、天气和规则匹配。时间自然流逝，附近野生实体有变化。回读朝向最大误差 0.0051 度。书本首页正常，当前客户端的指南历史多一条章节访问。",
+ "screenshots": {
+  "entry.png": "67647a9848853d83fa6c9eb397aaac4e0814ec489417d357881034a93bb0efa8",
+  "ready.png": "912a5dd46ba476ec37dae81036a9c37b5a3478222eb57d14b5102a65709604e0",
+  "red.png": "cfe8debb2e9f16b96c714c94718bca2d552ef6da28d96a35757abc0976c48f21",
+  "redDuo.png": "0f32b05ee327b56c1d38256bb781e7b4e3d23d14da9eb3ac5c8e73b5eb077a14",
+  "success.png": "776f682973ca44683eb10672a94f3952b96fd4dfb1aa76feaf0be71ccd9a7276"
+ },
+ "gameplay_stills": {},
+ "recordings": {
+  "guide.mp4": {
+   "sha256": "03f3a3c95e008953e054d944f02fd9b6335e671a4671348fdc1c6e67c2bb9e51",
+   "frames": 538,
+   "capture_average_fps": 29.87,
+   "max_frame_gap": 0.073,
+   "drops": 0,
+   "duplicates_inserted": 0,
+   "original": {
+    "resolution": [
+     2560,
+     1440
+    ],
+    "sha256": "75dc793ecf776748729bd9e05c45430cbde79788ed7648212733a94337e52c12",
+    "bytes": 3082626
+   },
+   "archive": {
+    "resolution": [
+     1280,
+     720
+    ],
+    "sha256": "03f3a3c95e008953e054d944f02fd9b6335e671a4671348fdc1c6e67c2bb9e51",
+    "bytes": 456468,
+    "encoder": "libx264 crf25, lanczos downscale only"
+   }
+  },
+  "level.mp4": {
+   "sha256": "4ff997bfdf5633d92ac7c206728b41db08c7e5766912ccc720c818ca6a165946",
+   "frames": 949,
+   "capture_average_fps": 29.66,
+   "max_frame_gap": 0.15,
+   "drops": 0,
+   "duplicates_inserted": 0,
+   "original": {
+    "resolution": [
+     2560,
+     1440
+    ],
+    "sha256": "2ba0a9542741ec90a99800592215d5856f1dd8193a5bebf193eff9b78fd60827",
+    "bytes": 12500302
+   },
+   "archive": {
+    "resolution": [
+     1280,
+     720
+    ],
+    "sha256": "4ff997bfdf5633d92ac7c206728b41db08c7e5766912ccc720c818ca6a165946",
+    "bytes": 1427012,
+    "encoder": "libx264 crf25, lanczos downscale only"
+   }
+  },
+  "orchard.mp4": {
+   "sha256": "8021db4a44dc2c77bd16c7b25dc443797cc6562ea0d49253072766d3e1278932",
+   "frames": 479,
+   "capture_average_fps": 29.93,
+   "max_frame_gap": 0.067,
+   "drops": 0,
+   "duplicates_inserted": 0,
+   "original": {
+    "resolution": [
+     2560,
+     1440
+    ],
+    "sha256": "f9bd73c24a255a94bbb36c45585fa59d362348d79b9c827fac1a539145e978df",
+    "bytes": 6399571
+   },
+   "archive": {
+    "resolution": [
+     1280,
+     720
+    ],
+    "sha256": "8021db4a44dc2c77bd16c7b25dc443797cc6562ea0d49253072766d3e1278932",
+    "bytes": 684901,
+    "encoder": "libx264 crf25, lanczos downscale only"
+   }
+  },
+  "pair.mp4": {
+   "sha256": "aec07c45ba7f5c2062fe215a623d0c35d912435f1fd31d8df33387b6e636d0e8",
+   "frames": 489,
+   "capture_average_fps": 28.74,
+   "max_frame_gap": 0.108,
+   "drops": 0,
+   "duplicates_inserted": 0,
+   "original": {
+    "resolution": [
+     2560,
+     1440
+    ],
+    "sha256": "2ec8ca2cea4976ebba8506a2be84d397c7bb6a7ce85c939af202604d6a3fe3c3",
+    "bytes": 6179752
+   },
+   "archive": {
+    "resolution": [
+     1280,
+     720
+    ],
+    "sha256": "aec07c45ba7f5c2062fe215a623d0c35d912435f1fd31d8df33387b6e636d0e8",
+    "bytes": 675805,
+    "encoder": "libx264 crf25, lanczos downscale only"
+   }
+  },
+  "violet.mp4": {
+   "sha256": "dffe0e2c23222712f5963f337753182e294f7b49e42d3b61c69dee5fdc5d94d7",
+   "frames": 209,
+   "capture_average_fps": 29.83,
+   "max_frame_gap": 0.069,
+   "drops": 0,
+   "duplicates_inserted": 0,
+   "original": {
+    "resolution": [
+     1920,
+     1080
+    ],
+    "sha256": "82c847d74398e8c8e08e4d264d1a799cb12df0a6f1fd390069d4bf45c9c801bb",
+    "bytes": 1659743
+   },
+   "archive": {
+    "resolution": [
+     1280,
+     720
+    ],
+    "sha256": "dffe0e2c23222712f5963f337753182e294f7b49e42d3b61c69dee5fdc5d94d7",
+    "bytes": 292257,
+    "encoder": "libx264 crf25, lanczos downscale only"
+   }
+  }
+ }
+}

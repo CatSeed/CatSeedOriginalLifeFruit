@@ -1,0 +1,87 @@
+{
+ "key": "orchard",
+ "seconds": 16.0,
+ "frames": 479,
+ "drops": 0,
+ "frames_seen": 880,
+ "crop": [
+  0,
+  88,
+  2560,
+  1440
+ ],
+ "frame_size": [
+  2560,
+  1528
+ ],
+ "client": [
+  2560,
+  1494
+ ],
+ "encoded_fps": 30,
+ "source": "Windows Graphics Capture / real Minecraft window",
+ "duplicates_inserted": 0,
+ "shots": [
+  {
+   "key": "duo",
+   "at": 1.4,
+   "captured_at": 1.411
+  },
+  {
+   "key": "duoB",
+   "at": 2.25,
+   "captured_at": 2.265
+  },
+  {
+   "key": "duoC",
+   "at": 3.8,
+   "captured_at": 3.803
+  },
+  {
+   "key": "duoD",
+   "at": 4.6,
+   "captured_at": 4.61
+  },
+  {
+   "key": "duoE",
+   "at": 6.0,
+   "captured_at": 6.006
+  },
+  {
+   "key": "duoF",
+   "at": 7.45,
+   "captured_at": 7.464
+  },
+  {
+   "key": "redDuo",
+   "at": 12.0,
+   "captured_at": 12.005
+  },
+  {
+   "key": "redDuoB",
+   "at": 14.5,
+   "captured_at": 14.526
+  }
+ ],
+ "rc": 0,
+ "err": "",
+ "capture_average_fps": 29.93,
+ "max_frame_gap": 0.067,
+ "original": {
+  "resolution": [
+   2560,
+   1440
+  ],
+  "sha256": "f9bd73c24a255a94bbb36c45585fa59d362348d79b9c827fac1a539145e978df",
+  "bytes": 6399571
+ },
+ "archive": {
+  "resolution": [
+   1280,
+   720
+  ],
+  "sha256": "8021db4a44dc2c77bd16c7b25dc443797cc6562ea0d49253072766d3e1278932",
+  "bytes": 684901,
+  "encoder": "libx264 crf25, lanczos downscale only"
+ }
+}

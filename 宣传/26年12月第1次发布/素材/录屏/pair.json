@@ -1,0 +1,67 @@
+{
+ "key": "pair",
+ "seconds": 17.0,
+ "frames": 489,
+ "drops": 0,
+ "frames_seen": 844,
+ "crop": [
+  0,
+  88,
+  2560,
+  1440
+ ],
+ "frame_size": [
+  2560,
+  1528
+ ],
+ "client": [
+  2560,
+  1494
+ ],
+ "encoded_fps": 30,
+ "source": "Windows Graphics Capture / real Minecraft window",
+ "duplicates_inserted": 0,
+ "shots": [
+  {
+   "key": "red",
+   "at": 2.0,
+   "captured_at": 2.011
+  },
+  {
+   "key": "fade",
+   "at": 8.1,
+   "captured_at": 8.106
+  },
+  {
+   "key": "hudPurple",
+   "at": 11.2,
+   "captured_at": 11.2
+  },
+  {
+   "key": "uiPurple",
+   "at": 14.5,
+   "captured_at": 14.51
+  }
+ ],
+ "rc": 0,
+ "err": "",
+ "capture_average_fps": 28.74,
+ "max_frame_gap": 0.108,
+ "original": {
+  "resolution": [
+   2560,
+   1440
+  ],
+  "sha256": "2ec8ca2cea4976ebba8506a2be84d397c7bb6a7ce85c939af202604d6a3fe3c3",
+  "bytes": 6179752
+ },
+ "archive": {
+  "resolution": [
+   1280,
+   720
+  ],
+  "sha256": "aec07c45ba7f5c2062fe215a623d0c35d912435f1fd31d8df33387b6e636d0e8",
+  "bytes": 675805,
+  "encoder": "libx264 crf25, lanczos downscale only"
+ }
+}

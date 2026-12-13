@@ -1,0 +1,87 @@
+{
+ "key": "level",
+ "seconds": 32.0,
+ "frames": 949,
+ "drops": 0,
+ "frames_seen": 1763,
+ "crop": [
+  0,
+  88,
+  2560,
+  1440
+ ],
+ "frame_size": [
+  2560,
+  1528
+ ],
+ "client": [
+  2560,
+  1494
+ ],
+ "encoded_fps": 30,
+ "source": "Windows Graphics Capture / real Minecraft window",
+ "duplicates_inserted": 0,
+ "shots": [
+  {
+   "key": "entry",
+   "at": 4.0,
+   "captured_at": 4.016
+  },
+  {
+   "key": "entryAlt",
+   "at": 8.0,
+   "captured_at": 8.005
+  },
+  {
+   "key": "ready",
+   "at": 11.7,
+   "captured_at": 11.707
+  },
+  {
+   "key": "before",
+   "at": 13.3,
+   "captured_at": 13.304
+  },
+  {
+   "key": "success",
+   "at": 16.7,
+   "captured_at": 16.711
+  },
+  {
+   "key": "result",
+   "at": 18.8,
+   "captured_at": 18.814
+  },
+  {
+   "key": "purple",
+   "at": 24.0,
+   "captured_at": 24.012
+  },
+  {
+   "key": "purplePanel",
+   "at": 28.0,
+   "captured_at": 28.006
+  }
+ ],
+ "rc": 0,
+ "err": "",
+ "capture_average_fps": 29.66,
+ "max_frame_gap": 0.15,
+ "original": {
+  "resolution": [
+   2560,
+   1440
+  ],
+  "sha256": "2ba0a9542741ec90a99800592215d5856f1dd8193a5bebf193eff9b78fd60827",
+  "bytes": 12500302
+ },
+ "archive": {
+  "resolution": [
+   1280,
+   720
+  ],
+  "sha256": "4ff997bfdf5633d92ac7c206728b41db08c7e5766912ccc720c818ca6a165946",
+  "bytes": 1427012,
+  "encoder": "libx264 crf25, lanczos downscale only"
+ }
+}

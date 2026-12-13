@@ -1,0 +1,62 @@
+{
+ "name": "轮播01_生命之果_992x558",
+ "size": [
+  992,
+  558
+ ],
+ "layers": 8,
+ "texts": [
+  {
+   "name": "突破十颗心",
+   "text": "突破十颗心",
+   "box": [
+    38,
+    72,
+    525,
+    180
+   ],
+   "size": 95
+  },
+  {
+   "name": "把红果强化到 10 级",
+   "text": "把红果强化到 10 级",
+   "box": [
+    42,
+    220,
+    464,
+    277
+   ],
+   "size": 48
+  },
+  {
+   "name": "吃下必定多一颗心",
+   "text": "吃下必定多一颗心",
+   "box": [
+    42,
+    296,
+    432,
+    353
+   ],
+   "size": 48
+  }
+ ],
+ "sources": [
+  {
+   "key": "red",
+   "folder": "截图",
+   "file": "素材\\截图\\red.png",
+   "sha256": "cfe8debb2e9f16b96c714c94718bca2d552ef6da28d96a35757abc0976c48f21",
+   "crop": null,
+   "placed": [
+    0,
+    0,
+    992,
+    558
+   ],
+   "operation": "crop + proportional resize only"
+  }
+ ],
+ "png": "最终图片\\轮播01_生命之果_992x558.png",
+ "png_sha256": "adce7c8a43e42fe583e7a3f4ecacbdf1b4bbc47479216728e45c549c7f5dcaf6",
+ "psd": true
+}

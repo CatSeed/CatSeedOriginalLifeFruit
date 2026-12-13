@@ -2,3 +2,6 @@
 .idea/
 studio.json
 *.zip
+
+# Local capture tools and test-world snapshots
+/宣传/*/工程/采集/

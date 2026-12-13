@@ -1,0 +1,57 @@
+{
+ "key": "violet",
+ "seconds": 7.0,
+ "frames": 209,
+ "drops": 0,
+ "frames_seen": 365,
+ "crop": [
+  320,
+  448,
+  1920,
+  1080
+ ],
+ "frame_size": [
+  2560,
+  1528
+ ],
+ "client": [
+  2560,
+  1494
+ ],
+ "encoded_fps": 30,
+ "source": "Windows Graphics Capture / real Minecraft window",
+ "duplicates_inserted": 0,
+ "shots": [
+  {
+   "key": "violet",
+   "at": 2.0,
+   "captured_at": 2.011
+  },
+  {
+   "key": "drop",
+   "at": 4.6,
+   "captured_at": 4.608
+  }
+ ],
+ "rc": 0,
+ "err": "",
+ "capture_average_fps": 29.83,
+ "max_frame_gap": 0.069,
+ "original": {
+  "resolution": [
+   1920,
+   1080
+  ],
+  "sha256": "82c847d74398e8c8e08e4d264d1a799cb12df0a6f1fd390069d4bf45c9c801bb",
+  "bytes": 1659743
+ },
+ "archive": {
+  "resolution": [
+   1280,
+   720
+  ],
+  "sha256": "dffe0e2c23222712f5963f337753182e294f7b49e42d3b61c69dee5fdc5d94d7",
+  "bytes": 292257,
+  "encoder": "libx264 crf25, lanczos downscale only"
+ }
+}

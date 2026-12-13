@@ -1,0 +1,57 @@
+{
+ "key": "guide",
+ "seconds": 18.0,
+ "frames": 538,
+ "drops": 0,
+ "frames_seen": 999,
+ "crop": [
+  0,
+  88,
+  2560,
+  1440
+ ],
+ "frame_size": [
+  2560,
+  1528
+ ],
+ "client": [
+  2560,
+  1494
+ ],
+ "encoded_fps": 30,
+ "source": "Windows Graphics Capture / real Minecraft window",
+ "duplicates_inserted": 0,
+ "shots": [
+  {
+   "key": "recipeRed",
+   "at": 4.0,
+   "captured_at": 4.002
+  },
+  {
+   "key": "recipeFade",
+   "at": 13.0,
+   "captured_at": 13.005
+  }
+ ],
+ "rc": 0,
+ "err": "",
+ "capture_average_fps": 29.87,
+ "max_frame_gap": 0.073,
+ "original": {
+  "resolution": [
+   2560,
+   1440
+  ],
+  "sha256": "75dc793ecf776748729bd9e05c45430cbde79788ed7648212733a94337e52c12",
+  "bytes": 3082626
+ },
+ "archive": {
+  "resolution": [
+   1280,
+   720
+  ],
+  "sha256": "03f3a3c95e008953e054d944f02fd9b6335e671a4671348fdc1c6e67c2bb9e51",
+  "bytes": 456468,
+  "encoder": "libx264 crf25, lanczos downscale only"
+ }
+}

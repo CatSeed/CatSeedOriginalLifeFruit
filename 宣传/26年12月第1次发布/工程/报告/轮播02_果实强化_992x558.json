@@ -1,0 +1,67 @@
+{
+ "name": "轮播02_果实强化_992x558",
+ "size": [
+  992,
+  558
+ ],
+ "layers": 9,
+ "texts": [
+  {
+   "name": "烈焰粉怎么用？",
+   "text": "烈焰粉怎么用？",
+   "box": [
+    34,
+    66,
+    333,
+    118
+   ],
+   "size": 45
+  },
+  {
+   "name": "一颗果实，一份粉",
+   "text": "一颗果实，一份粉",
+   "box": [
+    36,
+    168,
+    344,
+    213
+   ],
+   "size": 38
+  },
+  {
+   "name": "手持果实潜行，打开强化界面",
+   "text": "手持果实潜行，打开强化界面",
+   "box": [
+    264,
+    483,
+    722,
+    525
+   ],
+   "size": 35
+  }
+ ],
+ "sources": [
+  {
+   "key": "success",
+   "folder": "截图",
+   "file": "素材\\截图\\success.png",
+   "sha256": "776f682973ca44683eb10672a94f3952b96fd4dfb1aa76feaf0be71ccd9a7276",
+   "crop": [
+    700,
+    305,
+    1860,
+    1080
+   ],
+   "placed": [
+    384,
+    72,
+    588,
+    393
+   ],
+   "operation": "crop + proportional resize only"
+  }
+ ],
+ "png": "最终图片\\轮播02_果实强化_992x558.png",
+ "png_sha256": "d81abecea6ab24e50c52c329e99dd329fd6dd0d36da9900dad6c071191ed4830",
+ "psd": true
+}
