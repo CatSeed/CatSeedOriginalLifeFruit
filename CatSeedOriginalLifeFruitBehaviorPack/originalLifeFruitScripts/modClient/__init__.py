@@ -3,7 +3,6 @@
 import mod.client.extraClientApi as clientApi
 from originalLifeFruitScripts import modCommon
 from originalLifeFruitScripts.modClient.ui.IntensifyUI import IntensifyUI
-from originalLifeFruitScripts.modClient.ui.HUD import HUD
 
 SystemName = clientApi.GetEngineSystemName()
 Namespace = clientApi.GetEngineNamespace()
@@ -23,9 +22,7 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
                             self, self.onIntensifyResult)
         self.ListenForEvent(Namespace, SystemName, "UiInitFinished", self, self.onUiInit)
         self.ListenForEvent(Namespace, SystemName, "OnScriptTickClient", self, self.onTick)
-        self.hud_visible = False
-        self.compFactory = clientApi.GetEngineCompFactory()
-        self.enum = clientApi.GetMinecraftEnum()
+        self.hud = None
         self.tick_count = 0
 
     @staticmethod
@@ -36,34 +33,12 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
                              "OriginalLifeFruitIntensifyUI.main")
         clientApi.RegisterUI(modCommon.ModName, "OriginalLifeFruitButtonHUD",
                              "originalLifeFruitScripts.modClient.ui.HUD.HUD", "OriginalLifeFruitButtonHUD.main")
+        clientApi.CreateUI(modCommon.ModName, "OriginalLifeFruitButtonHUD", {"isHud": 1})
 
     def onTick(self):
         self.tick_count += 1
-        if self.tick_count % 3 != 0:
-            return
-
-        playerId = clientApi.GetLocalPlayerId()
-        if not playerId: return
-
-        compPlayer = self.compFactory.CreatePlayer(playerId)
-        compItem = self.compFactory.CreateItem(playerId)
-
-        is_sneaking = compPlayer.isSneaking()
-        itemDict = compItem.GetPlayerItem(self.enum.ItemPosType.CARRIED, 0, False)
-
-        should_show = False
-        if is_sneaking and itemDict and itemDict.get("newItemName") in modCommon.Fruits:
-            should_show = True
-
-        if should_show != self.hud_visible:
-            self.hud_visible = should_show
-            uiNode = clientApi.GetUI(modCommon.ModName, "OriginalLifeFruitButtonHUD")
-            if not uiNode:
-                clientApi.CreateUI(modCommon.ModName, "OriginalLifeFruitButtonHUD", {"isHud": 1})
-                uiNode = clientApi.GetUI(modCommon.ModName, "OriginalLifeFruitButtonHUD")
-
-            if isinstance(uiNode, HUD):
-                uiNode.SetScreenVisible(should_show)
+        if self.hud is not None and self.tick_count % 3 == 0:
+            self.hud.refresh()
 
     def onOpenIntensifyUI(self, eventData):
         sessionId = eventData.get('sessionId', 0)

@@ -1,84 +1,38 @@
 {
+  "namespace": "OriginalLifeFruitButtonHUD",
+
+  "face": {
+    "type": "image",
+    "texture": "textures/gui/controls/large_button",
+    "size": ["100%", "100%"],
+    "layer": 1
+  },
+
   "main": {
-    "type": "panel", 
+    "type": "panel",
     "controls": [
-      {
-        "button_open@common.button": {
-          "$label_offset": [
-            0, 
-            0
-          ], 
-          "layer": 4, 
-          "$label_color": [
-            1, 
-            1, 
-            1
-          ], 
-          "anchor_from": "center", 
-          "$nine_slice_right": 0, 
-          "$default_texture": "textures/ui/OriginalLifeFruit_IntensifyTable_btn_default", 
-          "offset": [
-            0, 
-            -60
-          ], 
-          "$pressed_texture": "textures/ui/OriginalLifeFruit_IntensifyTable_btn_pressed", 
-          "$label_font_scale_factor": 1, 
-          "$label_font_size": "normal", 
-          "size": [
-            120, 
-            36
-          ], 
-          "$texture_layer": 2, 
-          "anchor_to": "center", 
-          "$hover_texture": "textures/ui/OriginalLifeFruit_IntensifyTable_btn_hover", 
-          "$nine_slice_left": 0, 
-          "$label_layer": 3, 
-          "$pressed_button_name": "#button_open", 
-          "controls": [
-            {
-              "default@netease_editor_template_namespace.default": {}
-            }, 
-            {
-              "hover@netease_editor_template_namespace.hover": {}
-            }, 
-            {
-              "pressed@netease_editor_template_namespace.pressed": {}
-            }, 
-            {
-              "button_label@OriginalLifeFruitButtonHUD.button_label": {}
-            }
-          ], 
-          "$is_new_nine_slice": false, 
-          "$label_text": "打开强化界面\n(或电脑右键/手机长按屏幕)",
-          "$nineslice_size": [
-            2, 
-            2, 
-            2, 
-            2
-          ], 
-          "$control_alpha": 1, 
-          "$nine_slice_buttom": 0, 
-          "$nine_slice_top": 0
-        }
-      }
+      {"button_open@common.button": {
+        "anchor_from": "top_middle", "anchor_to": "top_middle",
+        "offset": [0, 28], "size": [70, 22], "layer": 4,
+        "$pressed_button_name": "#OriginalLifeFruitButtonHUD.open",
+        "$focus_enabled": false,
+        "controls": [
+          {"default@OriginalLifeFruitButtonHUD.face": {"alpha": 0.82}},
+          {"hover@OriginalLifeFruitButtonHUD.face": {}},
+          {"pressed@OriginalLifeFruitButtonHUD.face": {
+            "texture": "textures/gui/controls/large_button_pressed"
+          }},
+          {"fruit": {
+            "type": "custom", "renderer": "inventory_item_renderer",
+            "size": [16, 16], "offset": [-22, -1], "layer": 2
+          }},
+          {"caption": {
+            "type": "label", "text": "强化果实", "text_alignment": "center",
+            "size": [42, 10], "offset": [8, -1], "layer": 2,
+            "color": [1, 1, 1], "shadow": true
+          }}
+        ]
+      }}
     ]
-  }, 
-  "namespace": "OriginalLifeFruitButtonHUD", 
-  "button_label": {
-    "text_alignment": "center", 
-    "layer": "$label_layer", 
-    "font_size": "$label_font_size", 
-    "color": "$label_color", 
-    "text": "$label_text", 
-    "offset": "$label_offset", 
-    "alpha": "$control_alpha", 
-    "shadow": false, 
-    "font_type": "smooth", 
-    "type": "label", 
-    "max_size": [
-      "100%", 
-      "100%"
-    ], 
-    "font_scale_factor": "$label_font_scale_factor"
   }
 }

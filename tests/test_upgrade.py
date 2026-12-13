@@ -53,6 +53,9 @@ class Inventory(object):
         return self.dimension
 
     def GetPlayerItem(self, kind, slot, withData):
+        if kind == 2:
+            assert slot == 0 and not withData
+            return copy.deepcopy(self.slots[self.selected])
         assert kind == 0 and withData
         return copy.deepcopy(self.slots[slot])
 
@@ -96,6 +99,8 @@ class Factory(object):
         self.timers.remove(timer)
 
     CreateDimension = lambda self, player: self.inv
+    CreatePlayerView = lambda self, level: self
+    GetToggleOption = lambda self, option: self.inputMode
     CreateGame = CreatePlayer = CreateExtraData = lambda self, target: self
     GetUserDataInEvent = GetExtraData = lambda self, name: None
     SetExtraData = lambda self, key, value: True
@@ -135,6 +140,9 @@ class Screen(object):
     def GetBaseUIControl(self, path):
         return self.controls.setdefault(path, Button())
 
+    def SetScreenVisible(self, visible):
+        self.visible = visible
+
 
 class Binder(object):
     BF_ButtonClickUp = 1
@@ -154,7 +162,9 @@ for api in (serverApi, clientApi):
     api.GetLevelId = lambda: 'level'
     api.GetEngineCompFactory = lambda: factory
     api.GetMinecraftEnum = lambda: serverApi
-serverApi.ItemPosType = type('Pos', (), {'INVENTORY': 0})
+serverApi.ItemPosType = type('Pos', (), {'INVENTORY': 0, 'CARRIED': 2})
+serverApi.OptionId = type('Option', (), {'INPUT_MODE': 'INPUT_MODE'})
+serverApi.InputMode = type('InputMode', (), {'Mouse': 0, 'Touch': 1})
 serverApi.ItemUseMethodEnum = type('Use', (), {'Eat': 1})
 serverApi.AttrType = type('Attr', (), {'HEALTH': 0})
 serverApi.GetPlayerList = lambda: ['A', 'B']
@@ -164,6 +174,7 @@ clientApi.GetViewBinderCls = lambda: Binder
 
 from originalLifeFruitScripts import modCommon as cfg
 from originalLifeFruitScripts.modClient import OriginalLifeFruitClientSystem, IntensifyUI
+from originalLifeFruitScripts.modClient.ui.HUD import HUD
 from originalLifeFruitScripts.modServer import OriginalLifeFruitServerSystem, upgrade
 from originalLifeFruitScripts import modServer
 
@@ -353,6 +364,9 @@ class UpgradeTest(unittest.TestCase):
         factory.timers = []
         self.server = OriginalLifeFruitServerSystem('mod', 'server')
         self.client = OriginalLifeFruitClientSystem('mod', 'client')
+        factory.inputMode = serverApi.InputMode.Touch
+        clientApi.GetLocalPlayerId = lambda: 'A'
+        clientApi.GetTopUI = lambda: 'hud_screen'
         clientApi.GetSystem = lambda *args: self.client
         clientApi.PushScreen = lambda *args: IntensifyUI('mod', 'screen', {})
         clientApi.GetTopUINode = lambda: self.client.intensifyUI
@@ -382,6 +396,53 @@ class UpgradeTest(unittest.TestCase):
         name, data = self.server.sent.pop()
         self.client.handlers[name](data)
         return data
+
+    def test_hud_switches_fruit_and_input_without_leaving_sneak(self):
+        hud = HUD('mod', 'hud', {})
+        hud.Create()
+        self.assertFalse(hud.visible)
+        for _ in xrange(3):
+            self.client.onTick()
+        self.assertTrue(hud.visible)
+        icon = hud.GetBaseUIControl('/button_open/fruit')
+        label = hud.GetBaseUIControl('/button_open/caption')
+        self.assertEqual((icon.item, label.text), ((cfg.ItemFruit, 0), '强化果实'))
+        self.slots[0]['newItemName'] = cfg.ItemFadeFruit
+        factory.inputMode = serverApi.InputMode.Mouse
+        hud.refresh()
+        self.assertEqual((icon.item, label.text), ((cfg.ItemFadeFruit, 0), '右键强化'))
+        self.inv.selected = 1
+        hud.refresh()
+        self.assertFalse(hud.visible)
+        hud.Destroy()
+        self.assertIsNone(self.client.hud)
+
+    def test_hud_cancel_switch_and_waiting_do_not_open_another_screen(self):
+        hud = HUD('mod', 'hud', {})
+        hud.Create()
+        hud.refresh()
+        button = hud.GetBaseUIControl('/button_open')
+        self.assertTrue(button.swallow)
+        button.down({})
+        button.cancel({})
+        button.up({})
+        button.down({})
+        self.slots[0]['newItemName'] = cfg.ItemFadeFruit
+        button.up({})
+        self.assertFalse(self.client.sent)
+        hud.refresh()
+        button.click()
+        self.assertEqual(self.client.sent.pop(), (cfg.EventClientClickHUD, {'__id__': 'A'}))
+        ui = self.open()
+        self.button.click()
+        self.assertTrue(ui.waiting)
+        hud.refresh()
+        self.assertFalse(hud.visible)
+        button.click()
+        self.assertEqual([name for name, _ in self.client.sent], [cfg.EventServerUpgrade])
+        ui.onButtonCloseTouch({})
+        hud.refresh()
+        self.assertTrue(hud.visible)
 
     def test_one_press_one_charge_even_with_reentry_and_replays(self):
         ui = self.open()
