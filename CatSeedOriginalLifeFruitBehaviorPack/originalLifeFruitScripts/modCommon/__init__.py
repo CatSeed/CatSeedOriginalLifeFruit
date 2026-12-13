@@ -2,7 +2,7 @@
 
 # Mod Info
 ModName = 'OriginalLifeFruit'
-ModVersion = '1.0.0'
+ModVersion = '1.1.0'
 
 # Server System
 ModServerSystemName = 'OriginalLifeFruitServerSystem'
