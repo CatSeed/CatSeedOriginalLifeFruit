@@ -13,7 +13,10 @@ def buildZip(zipFilename, packFolders, projectName, overrideDir=None):
             for packFolder in packFolders:
                 # 遍历 Pack 文件夹内的所有文件和子文件夹
                 for root, dirs, files in os.walk(packFolder):
+                    dirs[:] = [name for name in dirs if name != '__pycache__']
                     for fileName in files:
+                        if fileName.lower().endswith('.pyc'):
+                            continue
                         # 默认物理路径
                         physicalPath = os.path.join(root, fileName)
                         # 在 zip 包里的相对路径
