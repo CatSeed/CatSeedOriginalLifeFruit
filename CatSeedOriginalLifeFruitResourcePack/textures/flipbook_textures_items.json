@@ -1,0 +1,14 @@
+[
+  {
+    "flipbook_texture": "textures/items/CatSeedOriginalLifeFruit_fruit_frames",
+    "atlas_tile": "originallifefruit:fruit",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/items/CatSeedOriginalLifeFruit_fade_fruit_frames",
+    "atlas_tile": "originallifefruit:fade_fruit",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  }
+]

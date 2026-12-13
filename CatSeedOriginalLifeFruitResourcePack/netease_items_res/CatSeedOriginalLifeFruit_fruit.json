@@ -7,6 +7,10 @@
 
     "components": {
       "minecraft:icon": "originallifefruit:fruit",
+      "netease:frame_anim_in_scene": {
+        "texture_path": "textures/items/CatSeedOriginalLifeFruit_fruit_frames",
+        "ticks_per_frame": 2
+      },
       "minecraft:use_animation": "eat",
       "minecraft:render_offsets": "apple"
     }

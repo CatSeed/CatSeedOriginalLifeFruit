@@ -3,10 +3,10 @@
   "texture_name": "atlas.items",
   "texture_data": {
     "originallifefruit:fruit": {
-      "textures": "textures/items/CatSeedOriginalLifeFruit_fruit"
+      "textures": "textures/items/CatSeedOriginalLifeFruit_fruit_frames"
     },
     "originallifefruit:fade_fruit": {
-      "textures": "textures/items/CatSeedOriginalLifeFruit_fade_fruit"
+      "textures": "textures/items/CatSeedOriginalLifeFruit_fade_fruit_frames"
     },
     "originallifefruit:helpbook": {
       "textures": "textures/items/book_normal"
