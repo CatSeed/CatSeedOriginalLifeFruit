@@ -46,17 +46,22 @@ def _legacy(item):
     return {}
 
 
-def _value(tag, default):
-    if isinstance(tag, dict):
-        tag = tag.get('__value__')
-    return default if tag is None else tag
+def _value(tag):
+    return tag.get('__value__') if isinstance(tag, dict) else tag
 
 
 def levelAndChance(item):
-    tags = item.get('userData') or {}
+    tags = item.get('userData')
+    if tags is None:
+        tags = {}
+    if not isinstance(tags, dict):
+        return None, None
     old = _legacy(item) if LEVEL not in tags or CHANCE not in tags else {}
-    level = _value(tags.get(LEVEL), old.get('level', 0))
-    chance = _value(tags.get(CHANCE), old.get('chance', 100))
+    # 缺失的等级按普通果实处理，已有但损坏的等级不能用于食用或强化。
+    level = _value(tags.get(LEVEL, old.get('level', 0)))
+    if not _integer(level) or not 0 <= level < 2147483647:
+        return None, None
+    chance = _value(tags.get(CHANCE, old.get('chance', 100)))
     if item.get('newItemName') == modCommon.ItemFadeFruit:
         chance = 100
     return level, chance
@@ -169,7 +174,7 @@ class UpgradeSession(object):
         if not _integer(count) or not 1 <= count <= 64:
             return None
         level, chance = levelAndChance(self.item)
-        if not _integer(level) or not 0 <= level < 2147483647 or not _integer(chance) or not 0 <= chance <= 100:
+        if level is None or not _integer(chance) or not 0 <= chance <= 100:
             return None
         return {'level': level, 'chance': chance, 'count': count}
 

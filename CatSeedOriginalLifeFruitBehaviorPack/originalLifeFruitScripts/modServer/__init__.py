@@ -24,6 +24,70 @@ def _sender(event):
     return None
 
 
+def _isOperator(playerId):
+    if not playerId or playerId not in serverApi.GetPlayerList():
+        return False
+    player = compFactory.CreatePlayer(playerId)
+    # 2 表示操作员，3 是自定义权限，不能用 >= 2 判断。
+    return (player.GetPlayerOperation() == 2
+            and (player.GetPlayerAbilities() or {}).get('op') is True)
+
+
+def _resetTarget(args, sender):
+    if not isinstance(args, (list, tuple)) or len(args) != 1:
+        return None
+    arg = args[0]
+    if not isinstance(arg, dict) or arg.get('type') != 'target':
+        return None
+    # 未传参时引擎给出 JSON 默认值，选择器未匹配时为 None，不能回退到发送者。
+    targets = arg.get('value')
+    if targets == '@s':
+        return sender
+    if isinstance(targets, (tuple, list)) and len(targets) == 1:
+        target = targets[0]
+        if isinstance(target, basestring) and target in serverApi.GetPlayerList():
+            return target
+    return None
+
+
+def _changeMaxHealth(playerId, delta=None):
+    """delta 是生命值点数，省略时重置为原版 20 点。"""
+    health = enum.AttrType.HEALTH
+    try:
+        attr = compFactory.CreateAttr(playerId)
+        before = attr.GetAttrMaxValue(health)
+        if not _validHealth(before):
+            return False, '§c无法读取当前生命上限'
+        if delta is None:
+            if before == 20:
+                return True, '生命上限已是 10 颗心'
+            target = 20.0
+        elif delta < 0 and before <= 2:
+            return False, '§5[褪命之果] 生命上限已达下限'
+        else:
+            target = max(2.0, before + delta)
+
+        written = attr.SetAttrMaxValue(health, target)
+        actual = attr.GetAttrMaxValue(health)
+    except Exception:
+        return False, '§c无法确认生命上限，请检查当前生命值'
+
+    if not _validHealth(actual):
+        return False, '§c无法确认修改后的生命上限'
+    if not written or actual != target:
+        return False, '§c未能按预期修改生命上限，当前为 %g 颗心' % (actual / 2.0)
+    if delta is None:
+        return True, '生命上限已重置为 10 颗心'
+    change = '§a[生命之果] 增加' if actual > before else '§5[褪命之果] 减少'
+    return True, '%s了 %g 颗心，当前生命上限为 %g 颗心' % (
+        change, abs(actual - before) / 2.0, actual / 2.0)
+
+
+def _validHealth(value):
+    return (isinstance(value, (int, long, float)) and not isinstance(value, bool)
+            and 0 < value < float('inf'))
+
+
 class OriginalLifeFruitServerSystem(serverApi.GetServerSystemCls(), object):
 
     def __init__(self, namespace, systemName):
@@ -36,7 +100,7 @@ class OriginalLifeFruitServerSystem(serverApi.GetServerSystemCls(), object):
 
         self.ListenForEvent(Namespace, SystemName, "ActorUseItemServerEvent", self, self.onUseItem)
         self.ListenForEvent(Namespace, SystemName, "ServerItemTryUseEvent", self, self.onTryUseItem)
-        self.ListenForEvent(Namespace, SystemName, "ServerChatEvent", self, self.onChat)
+        self.ListenForEvent(Namespace, SystemName, "CustomCommandTriggerServerEvent", self, self.onCommand)
         for name in ('DelServerPlayerEvent', 'MobDieEvent', 'DimensionChangeServerEvent'):
             self.ListenForEvent(Namespace, SystemName, name, self, self.onPlayerUnavailable)
         for name, callback in ((modCommon.EventServerUpgrade, self.onUpgrade),
@@ -116,41 +180,54 @@ class OriginalLifeFruitServerSystem(serverApi.GetServerSystemCls(), object):
 
     @staticmethod
     def onUseItem(event):
-        playerId, itemDict, useMethod = event["playerId"], event["itemDict"], event["useMethod"]
-        is_fruit = itemDict["itemName"] == modCommon.ItemFruit
-        is_fade_fruit = itemDict["itemName"] == modCommon.ItemFadeFruit
+        if event.get('useMethod') != enum.ItemUseMethodEnum.Eat:
+            return
+        item = event.get('itemDict') or {}
+        name = item.get('newItemName') or item.get('itemName')
+        playerId = event.get('playerId')
+        if name not in modCommon.Fruits or playerId not in serverApi.GetPlayerList():
+            return
+        if compFactory.CreatePlayer(playerId).isSneaking():
+            return
 
-        if useMethod == enum.ItemUseMethodEnum.Eat and (is_fruit or is_fade_fruit):
-            compPlayer = compFactory.CreatePlayer(playerId)
-            if compPlayer.isSneaking():
-                return
-
-            level, _ = upgrade.levelAndChance(itemDict)
-
-            compAttr = compFactory.CreateAttr(playerId)
-            maxHealth = compAttr.GetAttrMaxValue(enum.AttrType.HEALTH)
-
-            if is_fruit:
-                chance = level * 9 + 10
-                if chance > random.randint(0, 99):
-                    addHealth = (int(2 * (level - 10)) + 2 if level > 10 else 2)
-                    compAttr.SetAttrMaxValue(enum.AttrType.HEALTH, maxHealth + addHealth)
-                    compFactory.CreateGame(playerId).SetOneTipMessage(playerId,
-                        "§a[生命之果] 成功！增加了 {} 颗心！ 当前生命上限: {} 颗心".format(int(addHealth/2), int((maxHealth + addHealth)/2)))
-                else:
-                    compFactory.CreateGame(playerId).SetOneTipMessage(playerId, "§c[生命之果] 失败！未获得任何效果。")
-            elif is_fade_fruit:
-                deductHealth = (level + 1) * 2
-                newHealth = max(2.0, maxHealth - deductHealth)
-                compAttr.SetAttrMaxValue(enum.AttrType.HEALTH, newHealth)
-                compFactory.CreateGame(playerId).SetOneTipMessage(playerId,
-                    "§5[褪命之果] 生命衰退！减少了 {} 颗心！ 当前生命上限: {} 颗心".format(int((maxHealth - newHealth)/2), int(newHealth/2)))
+        level, _ = upgrade.levelAndChance(item)
+        if level is None:
+            message = '§c果实等级异常，未修改生命上限'
+        elif name == modCommon.ItemFadeFruit:
+            _, message = _changeMaxHealth(playerId, -2 * (level + 1))
+        elif random.randint(0, 99) < level * 9 + 10:
+            _, message = _changeMaxHealth(playerId, 2 * (1 + max(0, level - 10)))
+        else:
+            message = '§c[生命之果] 失败！未获得任何效果。'
+        compFactory.CreateGame(playerId).SetOneTipMessage(playerId, message)
 
     @staticmethod
-    def onChat(event):
-        playerId, message = event['playerId'], event['message']
-        if message == "resetmaxhealth":
-            compFactory.CreateAttr(playerId).SetAttrMaxValue(enum.AttrType.HEALTH, 20)
+    def onCommand(event):
+        if event.get('command') != 'resetmaxhealth':
+            return
+        sender = (event.get('origin') or {}).get('entityId')
+        event['return_failed'] = True
+        if not _isOperator(sender):
+            event['return_msg_key'] = '仅在线操作员可重置生命上限'
+            return
+        target = _resetTarget(event.get('args'), sender)
+        if event.get('variant', 0) != 0 or not target:
+            event['return_msg_key'] = '请指定一名在线玩家，省略玩家名则重置自己'
+            return
+        if not compFactory.CreateGame(levelId).IsEntityAlive(target):
+            event['return_msg_key'] = '请等目标玩家复活后再试'
+            return
+        ok, message = _changeMaxHealth(target)
+        event['return_failed'] = not ok
+        if target == sender:
+            event['return_msg_key'] = message
+            return
+        name = compFactory.CreateName(target).GetName() or '目标玩家'
+        if isinstance(name, unicode):
+            name = name.encode('utf-8')
+        event['return_msg_key'] = '[%s] %s' % (name, message)
+        if ok:
+            compFactory.CreateGame(target).SetOneTipMessage(target, '§e[生命之果] ' + message)
 
     @staticmethod
     def registerIntensify():

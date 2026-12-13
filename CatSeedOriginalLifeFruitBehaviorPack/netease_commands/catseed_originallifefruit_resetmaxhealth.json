@@ -1,0 +1,9 @@
+{
+  "format_version": "0.0.1",
+  "name": "resetmaxhealth",
+  "description": "将一名在线玩家的生命上限重置为 10 颗心，默认选择自己",
+  "permission_level": "admin",
+  "args": [
+    {"name": "玩家", "type": "target", "default": "@s"}
+  ]
+}
