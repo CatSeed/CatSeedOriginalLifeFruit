@@ -1,739 +1,115 @@
 {
-    "button_label": {
-        "type": "label", 
-        "offset": "$label_offset", 
-        "max_size": [
-            "100%", 
-            "100%"
-        ], 
-        "layer": "$label_layer", 
-        "alpha": "$control_alpha", 
-        "color": "$label_color", 
-        "font_scale_factor": "$label_font_scale_factor", 
-        "font_size": "$label_font_size", 
-        "font_type": "smooth", 
-        "shadow": false, 
-        "text": "$label_text", 
-        "text_alignment": "center"
-    }, 
-    "grid_slotContent": {
-        "type": "screen", 
-        "absorbs_input": true, 
-        "always_accepts_input": false, 
-        "force_render_below": false, 
-        "is_showing_menu": true, 
-        "render_game_behind": true, 
-        "render_only_when_topmost": true, 
-        "should_steal_mouse": false, 
+  "namespace": "OriginalLifeFruitIntensifyUI",
+
+  "main@common.base_screen": {
+    "$screen_content": "OriginalLifeFruitIntensifyUI.content",
+    "$screen_bg_content": "OriginalLifeFruitIntensifyUI.background",
+    "$use_loading_bars": false,
+    "absorbs_input": true,
+    "is_showing_menu": true,
+    "render_game_behind": true,
+    "render_only_when_topmost": true,
+    "should_steal_mouse": false,
+    "button_mappings": [
+      {"from_button_id": "button.menu_cancel", "to_button_id": "#OriginalLifeFruitIntensifyUI.close", "mapping_type": "global"},
+      {"from_button_id": "button.menu_inventory_cancel", "to_button_id": "#OriginalLifeFruitIntensifyUI.close", "mapping_type": "global"}
+    ]
+  },
+
+  "background": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "controls": [
+      {"shade": {
+        "type": "image", "texture": "textures/ui/screen_background",
+        "size": ["100%", "100%"], "keep_ratio": false, "alpha": 0.6
+      }}
+    ]
+  },
+
+  "label": {
+    "type": "label", "text": "", "color": [0.25, 0.25, 0.25],
+    "anchor_from": "top_left", "anchor_to": "top_left",
+    "text_alignment": "left", "shadow": false, "layer": 4
+  },
+  "info@OriginalLifeFruitIntensifyUI.label": {
+    "size": [86, 10], "color": [1, 1, 1], "shadow": true
+  },
+  "value@OriginalLifeFruitIntensifyUI.info": {
+    "text_alignment": "right"
+  },
+  "slot": {
+    "type": "image", "texture": "textures/ui/cell_image",
+    "anchor_from": "top_left", "anchor_to": "top_left",
+    "size": [20, 20], "layer": 3,
+    "controls": [
+      {"item": {
+        "type": "custom", "renderer": "inventory_item_renderer",
+        "anchor_from": "center", "anchor_to": "center",
+        "size": [16, 16], "layer": 4
+      }}
+    ]
+  },
+
+  "button@common.button": {
+    "anchor_from": "top_left", "anchor_to": "top_left",
+    "size": [104, 22], "layer": 3,
+    "$pressed_button_name": "#OriginalLifeFruitIntensifyUI.click",
+    "$focus_enabled": false, "locked_control": "locked",
+    "controls": [
+      {"default": {"type": "image", "texture": "textures/ui/button_borderless_light", "layer": 1}},
+      {"hover": {"type": "image", "texture": "textures/ui/button_borderless_lighthover", "layer": 1}},
+      {"pressed": {"type": "image", "texture": "textures/ui/button_borderless_lightpressed", "layer": 1}},
+      {"locked": {"type": "image", "texture": "textures/ui/button_borderless_dark", "layer": 1}},
+      {"caption@OriginalLifeFruitIntensifyUI.label": {
+        "text": "$caption", "size": ["100%", 10], "text_alignment": "center",
+        "anchor_from": "center", "anchor_to": "center"
+      }}
+    ]
+  },
+
+  "details": {
+    "type": "image", "texture": "textures/ui/recipe_back_panel",
+    "anchor_from": "top_left", "anchor_to": "top_left",
+    "size": [214, 82], "offset": [7, 20], "layer": 2,
+    "controls": [
+      {"fruit@OriginalLifeFruitIntensifyUI.slot": {"offset": [8, 7]}},
+      {"amount@OriginalLifeFruitIntensifyUI.info": {"offset": [34, 12]}},
+      {"level@OriginalLifeFruitIntensifyUI.value": {"offset": [120, 12]}},
+      {"powder@OriginalLifeFruitIntensifyUI.slot": {"offset": [8, 31]}},
+      {"cost@OriginalLifeFruitIntensifyUI.info": {"offset": [34, 36]}},
+      {"owned@OriginalLifeFruitIntensifyUI.value": {"offset": [120, 36]}},
+      {"chance_name@OriginalLifeFruitIntensifyUI.info": {"offset": [8, 56], "text": "强化成功率"}},
+      {"chance@OriginalLifeFruitIntensifyUI.value": {"offset": [120, 56]}},
+      {"track": {
+        "type": "image", "texture": "textures/ui/experiencebarempty",
+        "anchor_from": "top_left", "anchor_to": "top_left",
+        "offset": [8, 69], "size": [198, 5], "layer": 3,
         "controls": [
-            {
-                "root_template_panel_grid_slot@OriginalLifeFruitIntensifyUI.root_template_panel_grid_slot": {}
-            }
+          {"fill": {
+            "type": "image", "texture": "textures/ui/experiencebarfull",
+            "size": ["100%", "100%"], "clip_direction": "left", "clip_ratio": 1.0, "layer": 1
+          }}
         ]
-    }, 
-    "main": {
-        "type": "screen", 
-        "absorbs_input": true, 
-        "always_accepts_input": false, 
-        "force_render_below": false, 
-        "is_showing_menu": true, 
-        "render_game_behind": true, 
-        "render_only_when_topmost": true, 
-        "should_steal_mouse": false, 
+      }}
+    ]
+  },
+
+  "content": {
+    "type": "panel", "size": ["100%", "100%"],
+    "controls": [
+      {"panel": {
+        "type": "panel", "size": [228, 150], "layer": 2,
+        "anchor_from": "center", "anchor_to": "center",
         "controls": [
-            {
-                "image_dim_background": {
-                    "type": "image", 
-                    "size": [
-                        "100%+100px", 
-                        "100%+100px"
-                    ], 
-                    "layer": 1, 
-                    "alpha": 1.0, 
-                    "nineslice_size": [
-                        1.0, 
-                        1.0, 
-                        1.0, 
-                        1.0
-                    ], 
-                    "texture": "textures/ui/OriginalLifeFruit_dim_background", 
-                    "anims": [
-                        "@common.screen_exit_animation_push_fade", 
-                        "@common.screen_exit_animation_pop_fade", 
-                        "@common.screen_entrance_animation_push_fade", 
-                        "@common.screen_entrance_animation_pop_fade"
-                    ]
-                }
-            }, 
-            {
-                "panel": {
-                    "type": "panel", 
-                    "anchor_from": "center", 
-                    "anchor_to": "center", 
-                    "offset": [
-                        0, 
-                        0
-                    ], 
-                    "size": [
-                        320, 
-                        210
-                    ], 
-                    "min_size": [
-                        0, 
-                        0
-                    ], 
-                    "max_size": [
-                        0, 
-                        0
-                    ], 
-                    "layer": 0, 
-                    "alpha": 1.0, 
-                    "propagate_alpha": true, 
-                    "clip_offset": [
-                        0, 
-                        0
-                    ], 
-                    "clips_children": false, 
-                    "visible": true, 
-                    "enabled": true, 
-                    "anims": [
-                        "@OriginalLifeFruitIntensifyUI.slide_down", 
-                        "@OriginalLifeFruitIntensifyUI.slide_up", 
-                        "@common.screen_exit_animation_push_fade", 
-                        "@common.screen_exit_animation_pop_fade", 
-                        "@common.screen_entrance_animation_push_fade", 
-                        "@common.screen_entrance_animation_pop_fade"
-                    ], 
-                    "controls": [
-                        {
-                            "label_title": {
-                                "type": "label", 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "offset": [
-                                    0.0, 
-                                    -95.0
-                                ], 
-                                "size": [
-                                    150, 
-                                    13
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "layer": 4, 
-                                "alpha": 1.0, 
-                                "propagate_alpha": false, 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "visible": true, 
-                                "enabled": true, 
-                                "color": [
-                                    0.3882352941176471, 
-                                    0.3882352941176471, 
-                                    0.3882352941176471
-                                ], 
-                                "font_scale_factor": 1.289999961853027, 
-                                "font_size": "normal", 
-                                "font_type": "smooth", 
-                                "line_padding": 0.0, 
-                                "shadow": false, 
-                                "text": "强化生命之果", 
-                                "text_alignment": "center"
-                            }
-                        }, 
-                        {
-                            "image_bg1": {
-                                "type": "image", 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "offset": [
-                                    0, 
-                                    -53
-                                ], 
-                                "size": [
-                                    320, 
-                                    105
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "layer": 2, 
-                                "alpha": 1.0, 
-                                "propagate_alpha": false, 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "visible": true, 
-                                "enabled": true, 
-                                "clip_direction": "left", 
-                                "clip_ratio": 0.0, 
-                                "fill": false, 
-                                "grayscale": false, 
-                                "is_new_nine_slice": false, 
-                                "keep_ratio": false, 
-                                "nine_slice_buttom": 4, 
-                                "nine_slice_left": 4, 
-                                "nine_slice_right": 4, 
-                                "nine_slice_top": 4, 
-                                "nineslice_size": [
-                                    4.0, 
-                                    4.0, 
-                                    4.0, 
-                                    4.0
-                                ], 
-                                "texture": "textures/ui/OriginalLifeFruit_spanel", 
-                                "uv": [
-                                    0, 
-                                    0
-                                ], 
-                                "uv_size": [
-                                    61, 
-                                    64
-                                ]
-                            }
-                        }, 
-                        {
-                            "label_info": {
-                                "type": "label", 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "offset": [
-                                    -93.5, 
-                                    -45.0
-                                ], 
-                                "size": [
-                                    81, 
-                                    74
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "layer": 3, 
-                                "alpha": 1.0, 
-                                "propagate_alpha": false, 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "visible": true, 
-                                "enabled": true, 
-                                "color": [
-                                    1, 
-                                    1, 
-                                    1
-                                ], 
-                                "font_scale_factor": 0.8199999928474426, 
-                                "font_size": "normal", 
-                                "font_type": "smooth", 
-                                "line_padding": 0.0, 
-                                "shadow": false, 
-                                "text": "强化等级 0\n强化所需材料：\n成功几率0％", 
-                                "text_alignment": "left"
-                            }
-                        }, 
-                        {
-                            "label_message": {
-                                "type": "label", 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "offset": [
-                                    11.5, 
-                                    -39.5
-                                ], 
-                                "size": [
-                                    115, 
-                                    63
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "layer": 13, 
-                                "alpha": 1.0, 
-                                "propagate_alpha": false, 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "visible": true, 
-                                "enabled": true, 
-                                "color": [
-                                    1, 
-                                    1, 
-                                    1
-                                ], 
-                                "font_scale_factor": 0.9399999976158142, 
-                                "font_size": "normal", 
-                                "font_type": "smooth", 
-                                "line_padding": 0.0, 
-                                "shadow": false, 
-                                "text": "", 
-                                "text_alignment": "left"
-                            }
-                        }, 
-                        {
-                            "button_done@common.button": {
-                                "$control_alpha": 1, 
-                                "$default_texture": "textures/ui/OriginalLifeFruit_IntensifyTable_btn_default", 
-                                "$hover_texture": "textures/ui/OriginalLifeFruit_IntensifyTable_btn_hover", 
-                                "$is_new_nine_slice": false, 
-                                "$label_color": [
-                                    0, 
-                                    0, 
-                                    0
-                                ], 
-                                "$label_font_scale_factor": 1, 
-                                "$label_font_size": "normal", 
-                                "$label_layer": 3, 
-                                "$label_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "$label_text": "强化(x1)", 
-                                "$nine_slice_buttom": 0, 
-                                "$nine_slice_left": 0, 
-                                "$nine_slice_right": 0, 
-                                "$nine_slice_top": 0, 
-                                "$nineslice_size": [
-                                    2, 
-                                    2, 
-                                    2, 
-                                    2
-                                ], 
-                                "$pressed_button_name": "#onButtonDoneTouch", 
-                                "$pressed_texture": "textures/ui/OriginalLifeFruit_IntensifyTable_btn_pressed", 
-                                "$texture_layer": 2, 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "controls": [
-                                    {
-                                        "default@netease_editor_template_namespace.default": {}
-                                    }, 
-                                    {
-                                        "hover@netease_editor_template_namespace.hover": {}
-                                    }, 
-                                    {
-                                        "pressed@netease_editor_template_namespace.pressed": {}
-                                    }, 
-                                    {
-                                        "button_label@OriginalLifeFruitIntensifyUI.button_label": {}
-                                    }
-                                ], 
-                                "layer": 4, 
-                                "offset": [
-                                    85, 
-                                    -33
-                                ], 
-                                "size": [
-                                    40, 
-                                    15
-                                ]
-                            }
-                        }, 
-                        {
-                            "button_close@common.button": {
-                                "$control_alpha": 1, 
-                                "$default_texture": "textures/ui/OriginalLifeFruit_close_up", 
-                                "$hover_texture": "textures/ui/OriginalLifeFruit_close_down", 
-                                "$is_new_nine_slice": false, 
-                                "$label_color": [
-                                    1, 
-                                    1, 
-                                    1
-                                ], 
-                                "$label_font_scale_factor": 1, 
-                                "$label_font_size": "large", 
-                                "$label_layer": 3, 
-                                "$label_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "$label_text": "", 
-                                "$nine_slice_buttom": 0, 
-                                "$nine_slice_left": 0, 
-                                "$nine_slice_right": 0, 
-                                "$nine_slice_top": 0, 
-                                "$nineslice_size": [
-                                    0, 
-                                    0, 
-                                    0, 
-                                    0
-                                ], 
-                                "$pressed_button_name": "#onButtonCloseTouch", 
-                                "$pressed_texture": "textures/ui/OriginalLifeFruit_close_down", 
-                                "$texture_layer": 2, 
-                                "alpha": 1, 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "bindings": [
-                                    {
-                                        "binding_collection_name": "", 
-                                        "binding_condition": "always_when_visible", 
-                                        "binding_type": "collection_details"
-                                    }
-                                ], 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "controls": [
-                                    {
-                                        "default@netease_editor_template_namespace.default": {}
-                                    }, 
-                                    {
-                                        "hover@netease_editor_template_namespace.hover": {}
-                                    }, 
-                                    {
-                                        "pressed@netease_editor_template_namespace.pressed": {}
-                                    }, 
-                                    {
-                                        "button_label@OriginalLifeFruitIntensifyUI.button_label": {}
-                                    }
-                                ], 
-                                "draggable": "not_draggable", 
-                                "enabled": true, 
-                                "is_handle_button_move_event": true, 
-                                "layer": 8, 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "offset": [
-                                    148, 
-                                    -95
-                                ], 
-                                "propagate_alpha": false, 
-                                "size": [
-                                    15, 
-                                    15
-                                ], 
-                                "visible": true
-                            }
-                        }
-                    ]
-                }
-            }
+          {"frame": {"type": "image", "texture": "textures/ui/dialog_background_opaque", "size": ["100%", "100%"], "layer": 1}},
+          {"title@OriginalLifeFruitIntensifyUI.label": {"size": [210, 10], "offset": [9, 7], "text": "果实强化"}},
+          {"info@OriginalLifeFruitIntensifyUI.details": {}},
+          {"button_done@OriginalLifeFruitIntensifyUI.button": {"offset": [7, 107], "$caption": "强化"}},
+          {"button_close@OriginalLifeFruitIntensifyUI.button": {"offset": [117, 107], "$caption": "关闭"}},
+          {"message@OriginalLifeFruitIntensifyUI.label": {"size": [210, 10], "offset": [9, 134]}}
         ]
-    }, 
-    "namespace": "OriginalLifeFruitIntensifyUI", 
-    "root_template_panel_grid_slot": {
-        "type": "panel", 
-        "anchor_from": "top_left", 
-        "anchor_to": "top_left", 
-        "offset": [
-            110.5, 
-            145.0
-        ], 
-        "size": [
-            25, 
-            25
-        ], 
-        "min_size": [
-            0, 
-            0
-        ], 
-        "max_size": [
-            0, 
-            0
-        ], 
-        "layer": 1, 
-        "alpha": 1.0, 
-        "propagate_alpha": false, 
-        "clip_offset": [
-            0, 
-            0
-        ], 
-        "clips_children": false, 
-        "visible": true, 
-        "enabled": true, 
-        "controls": [
-            {
-                "button_slot@common.button": {
-                    "$control_alpha": 1, 
-                    "$default_texture": "textures/ui/OriginalLifeFruit_frame01", 
-                    "$hover_texture": "textures/ui/OriginalLifeFruit_frame01", 
-                    "$is_new_nine_slice": false, 
-                    "$label_color": [
-                        1, 
-                        1, 
-                        1
-                    ], 
-                    "$label_font_scale_factor": 1, 
-                    "$label_font_size": "large", 
-                    "$label_layer": 3, 
-                    "$label_offset": [
-                        0, 
-                        0
-                    ], 
-                    "$label_text": "", 
-                    "$nine_slice_buttom": 1, 
-                    "$nine_slice_left": 1, 
-                    "$nine_slice_right": 1, 
-                    "$nine_slice_top": 1, 
-                    "$nineslice_size": [
-                        1, 
-                        1, 
-                        1, 
-                        1
-                    ], 
-                    "$pressed_button_name": "#onButtonSlotTouch", 
-                    "$pressed_texture": "textures/ui/OriginalLifeFruit_frame01", 
-                    "$texture_layer": 2, 
-                    "alpha": 1, 
-                    "anchor_from": "center", 
-                    "anchor_to": "center", 
-                    "bindings": [
-                        {
-                            "binding_collection_name": "", 
-                            "binding_condition": "always_when_visible", 
-                            "binding_type": "collection_details"
-                        }
-                    ], 
-                    "clip_offset": [
-                        0, 
-                        0
-                    ], 
-                    "clips_children": false, 
-                    "controls": [
-                        {
-                            "default@netease_editor_template_namespace.default": {}
-                        }, 
-                        {
-                            "hover@netease_editor_template_namespace.hover": {}
-                        }, 
-                        {
-                            "pressed@netease_editor_template_namespace.pressed": {}
-                        }, 
-                        {
-                            "button_label@OriginalLifeFruitIntensifyUI.button_label": {}
-                        }, 
-                        {
-                            "image_select": {
-                                "type": "image", 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "size": [
-                                    30, 
-                                    30
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "layer": 3, 
-                                "alpha": 1.0, 
-                                "propagate_alpha": false, 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "visible": false, 
-                                "enabled": true, 
-                                "clip_direction": "left", 
-                                "clip_ratio": 0.0, 
-                                "fill": false, 
-                                "grayscale": false, 
-                                "is_new_nine_slice": false, 
-                                "keep_ratio": false, 
-                                "nine_slice_buttom": 4, 
-                                "nine_slice_left": 4, 
-                                "nine_slice_right": 4, 
-                                "nine_slice_top": 4, 
-                                "nineslice_size": [
-                                    4.0, 
-                                    4.0, 
-                                    4.0, 
-                                    4.0
-                                ], 
-                                "texture": "textures/ui/OriginalLifeFruit_frame02", 
-                                "uv": [
-                                    0, 
-                                    0
-                                ], 
-                                "uv_size": [
-                                    16, 
-                                    16
-                                ]
-                            }
-                        }, 
-                        {
-                            "item_renderer_slot": {
-                                "type": "custom", 
-                                "renderer": "inventory_item_renderer", 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "size": [
-                                    22, 
-                                    22
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "layer": 4, 
-                                "alpha": 1.0, 
-                                "propagate_alpha": false, 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "visible": false, 
-                                "enabled": true, 
-                                "property_bag": {
-                                    "#item_id_aux": 131072
-                                }
-                            }
-                        }, 
-                        {
-                            "label_slotcount": {
-                                "type": "label", 
-                                "anchor_from": "center", 
-                                "anchor_to": "center", 
-                                "offset": [
-                                    7, 
-                                    8
-                                ], 
-                                "size": [
-                                    12, 
-                                    9
-                                ], 
-                                "min_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "max_size": [
-                                    0, 
-                                    0
-                                ], 
-                                "layer": 5, 
-                                "alpha": 1.0, 
-                                "propagate_alpha": false, 
-                                "clip_offset": [
-                                    0, 
-                                    0
-                                ], 
-                                "clips_children": false, 
-                                "visible": true, 
-                                "enabled": true, 
-                                "color": [
-                                    1, 
-                                    1, 
-                                    1
-                                ], 
-                                "font_scale_factor": 0.8199999928474426, 
-                                "font_size": "normal", 
-                                "font_type": "smooth", 
-                                "line_padding": 0.0, 
-                                "shadow": false, 
-                                "text": "", 
-                                "text_alignment": "right"
-                            }
-                        }
-                    ], 
-                    "draggable": "not_draggable", 
-                    "enabled": true, 
-                    "is_handle_button_move_event": true, 
-                    "layer": 6, 
-                    "max_size": [
-                        0, 
-                        0
-                    ], 
-                    "min_size": [
-                        0, 
-                        0
-                    ], 
-                    "offset": [
-                        0, 
-                        0
-                    ], 
-                    "propagate_alpha": false, 
-                    "size": [
-                        25, 
-                        25
-                    ], 
-                    "visible": true
-                }
-            }
-        ]
-    }, 
-    "slide_down": {
-        "anim_type": "offset", 
-        "duration": "$transition_time_push", 
-        "easing": "out_expo", 
-        "end_event": "screen.exit_end", 
-        "from": [
-            "0%+0px", 
-            "0%+0px"
-        ], 
-        "play_event": "screen.exit_pop", 
-        "to": [
-            "0%+0px", 
-            "75%+0px"
-        ]
-    }, 
-    "slide_up": {
-        "anim_type": "offset", 
-        "duration": "$transition_time_push", 
-        "easing": "out_expo", 
-        "end_event": "screen.entrance_end", 
-        "from": [
-            "0%+0px", 
-            "75%+0px"
-        ], 
-        "play_event": "screen.entrance_push", 
-        "to": [
-            "0%+0px", 
-            "0%+0px"
-        ]
-    }
+      }}
+    ]
+  }
 }

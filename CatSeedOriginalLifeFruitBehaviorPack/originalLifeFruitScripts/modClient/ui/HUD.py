@@ -2,7 +2,6 @@
 import mod.client.extraClientApi as clientApi
 from originalLifeFruitScripts import modCommon
 ViewBinder = clientApi.GetViewBinderCls()
-ViewRequest = clientApi.GetViewViewRequestCls()
 ScreenNode = clientApi.GetScreenNodeCls()
 
 class HUD(ScreenNode):
@@ -12,6 +11,5 @@ class HUD(ScreenNode):
 
     @ViewBinder.binding(ViewBinder.BF_ButtonClickUp, '#button_open')
     def onButtonOpenTouch(self, _):
-        playerId = clientApi.GetLocalPlayerId()
-        # notify server to open Intensify UI via event EventClientClickHUD
-        self.client.NotifyToServer(modCommon.EventClientClickHUD, {'playerId': playerId})
+        if self.client.intensifyUI is None:
+            self.client.NotifyToServer(modCommon.EventClientClickHUD, {})

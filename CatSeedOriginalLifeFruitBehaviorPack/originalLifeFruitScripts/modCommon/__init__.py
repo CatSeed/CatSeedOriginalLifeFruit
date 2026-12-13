@@ -14,7 +14,11 @@ ModClientSystemPath = 'originalLifeFruitScripts.modClient.OriginalLifeFruitClien
 
 ItemFruit = "originallifefruit:fruit"
 ItemFadeFruit = "originallifefruit:fade_fruit"
+Fruits = (ItemFruit, ItemFadeFruit)
+ItemPowder = "minecraft:blaze_powder"
 
 EventClientOpenIntensifyUI = "OriginalLifeFruit:EventClientOpenIntensifyUI"
 EventServerUpgrade = "OriginalLifeFruit:EventServerUpgrade"
 EventClientClickHUD = "OriginalLifeFruit:EventClientClickHUD"
+EventClientIntensifyResult = "OriginalLifeFruit:EventClientIntensifyResult"
+EventServerCloseIntensify = "OriginalLifeFruit:EventServerCloseIntensify"

@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 
+import random
+
 import mod.server.extraServerApi as serverApi
 
 from originalLifeFruitScripts import modCommon
+from originalLifeFruitScripts.modServer import upgrade
 
 SystemName = serverApi.GetEngineSystemName()
 Namespace = serverApi.GetEngineNamespace()
@@ -11,105 +14,124 @@ compFactory = serverApi.GetEngineCompFactory()
 levelId = serverApi.GetLevelId()
 
 
-# 服务端系统
+def _sender(event):
+    if not isinstance(event, dict):
+        return None
+    playerId = event.get('__id__')
+    if (isinstance(playerId, basestring) and playerId and event.get('playerId', playerId) == playerId
+            and playerId in serverApi.GetPlayerList()):
+        return playerId
+    return None
+
+
 class OriginalLifeFruitServerSystem(serverApi.GetServerSystemCls(), object):
 
     def __init__(self, namespace, systemName):
         super(OriginalLifeFruitServerSystem, self).__init__(namespace, systemName)
-        self.compExtraData = compFactory.CreateExtraData(levelId)
-        
+        self.sessions = {}
+        self.sessionSerial = 0
         compItem = compFactory.CreateItem(levelId)
         compItem.GetUserDataInEvent("ServerItemTryUseEvent")
         compItem.GetUserDataInEvent("ActorUseItemServerEvent")
-        
+
         self.ListenForEvent(Namespace, SystemName, "ActorUseItemServerEvent", self, self.onUseItem)
         self.ListenForEvent(Namespace, SystemName, "ServerItemTryUseEvent", self, self.onTryUseItem)
         self.ListenForEvent(Namespace, SystemName, "ServerChatEvent", self, self.onChat)
-        self.ListenForEvent(modCommon.ModName, modCommon.ModClientSystemName, modCommon.EventServerUpgrade, self, self.onUpgrade)
-        self.ListenForEvent(modCommon.ModName, modCommon.ModClientSystemName, modCommon.EventClientClickHUD, self, self.onClickHUD)
+        for name in ('DelServerPlayerEvent', 'MobDieEvent', 'DimensionChangeServerEvent'):
+            self.ListenForEvent(Namespace, SystemName, name, self, self.onPlayerUnavailable)
+        for name, callback in ((modCommon.EventServerUpgrade, self.onUpgrade),
+                               (modCommon.EventClientClickHUD, self.onClickHUD),
+                               (modCommon.EventServerCloseIntensify, self.onCloseIntensify)):
+            self.ListenForEvent(modCommon.ModName, modCommon.ModClientSystemName, name, self, callback)
         self.registerIntensify()
 
+    def _discardSession(self, playerId):
+        session = self.sessions.pop(playerId, None)
+        if session:
+            session.closed = True
+
+    def onPlayerUnavailable(self, event):
+        self._discardSession(event.get('playerId') or event.get('id'))
+
+    def onCloseIntensify(self, event):
+        playerId = _sender(event)
+        session = self.sessions.get(playerId)
+        if session and session.matches(event):
+            self._discardSession(playerId)
+
     def onClickHUD(self, event):
-        playerId = event.get('playerId')
-        if not playerId: return
-        compItem = compFactory.CreateItem(playerId)
-        itemDict = compItem.GetPlayerItem(enum.ItemPosType.CARRIED, 0, True)
-        if itemDict and itemDict.get("newItemName") in (modCommon.ItemFruit, modCommon.ItemFadeFruit):
-            level, chance = self._getLevelAndChance(itemDict)
-            if itemDict.get("newItemName") == modCommon.ItemFadeFruit:
-                chance = 100
-            self.NotifyToClient(playerId, modCommon.EventClientOpenIntensifyUI, {
-                'slot': 0,
-                'infoData': {'level': level, 'count': itemDict.get('count', 1), 'chance': chance}
-            })
-
-    @staticmethod
-    def _getNbtValue(val, defVal):
-        if isinstance(val, dict) and '__value__' in val:
-            return val['__value__']
-        if val is not None:
-            return val
-        return defVal
-
-    @staticmethod
-    def _getLevelAndChance(itemDict):
-        level = 0
-        chance = 100
-        
-        userData = itemDict.get('userData')
-        if userData:
-            level = OriginalLifeFruitServerSystem._getNbtValue(userData.get("OriginalLifeFruit.Level"), 0)
-            chance = OriginalLifeFruitServerSystem._getNbtValue(userData.get("OriginalLifeFruit.Chance"), 100)
-            return level, chance
-            
-        extraId = itemDict.get('extraId')
-        if extraId:
-            try:
-                import json
-                data = json.loads(extraId)
-                level = data.get('level', 0)
-                chance = data.get('chance', 100)
-            except (ValueError, TypeError):
-                pass
-        return level, chance
+        playerId = _sender(event)
+        if playerId and compFactory.CreatePlayer(playerId).isSneaking():
+            self._openIntensify(playerId)
 
     def onTryUseItem(self, event):
         playerId = event.get('playerId')
-        itemDict = event.get('itemDict')
-        if not itemDict: return
-        
-        if itemDict.get("newItemName") in (modCommon.ItemFruit, modCommon.ItemFadeFruit):
-            compPlayer = compFactory.CreatePlayer(playerId)
-            if compPlayer.isSneaking():
-                event['cancel'] = True
-                level, chance = self._getLevelAndChance(itemDict)
-                if itemDict.get("newItemName") == modCommon.ItemFadeFruit:
-                    chance = 100
-                # Pass 0 as slot since it is CARRIED
-                self.NotifyToClient(playerId, modCommon.EventClientOpenIntensifyUI, {
-                    'slot': 0,
-                    'infoData': {'level': level, 'count': itemDict.get('count', 1), 'chance': chance}
-                })
+        item = event.get('itemDict')
+        if (playerId and item and item.get("newItemName") in modCommon.Fruits
+                and compFactory.CreatePlayer(playerId).isSneaking()):
+            event['cancel'] = True
+            self._openIntensify(playerId)
+
+    def _openIntensify(self, playerId):
+        previous = self.sessions.get(playerId)
+        if previous and previous.requestId is None:
+            return
+        self.sessionSerial += 1
+        comp = compFactory.CreateItem(playerId)
+        session = upgrade.UpgradeSession(playerId, self.sessionSerial, comp)
+        info = session.snapshot(comp)
+        if info:
+            self._discardSession(playerId)
+            self.sessions[playerId] = session
+            self.NotifyToClient(playerId, modCommon.EventClientOpenIntensifyUI, {
+                'sessionId': session.sessionId, 'requestId': session.requestId, 'infoData': info
+            })
+
+    def onUpgrade(self, event):
+        playerId = _sender(event)
+        session = self.sessions.get(playerId)
+        if not session or not session.matches(event):
+            return
+        requestId = session.requestId
+        if not requestId or requestId != event.get('requestId'):
+            return
+
+        # 结算前作废本次编号，防止重复消息或同步回调重入。下一次编号只随结果下发。
+        session.requestId = None
+        try:
+            comp = compFactory.CreateItem(playerId)
+            msg, canContinue = session.attempt(comp)
+            info = session.snapshot(comp) if canContinue else None
+        except Exception:
+            msg, info = '§4强化异常，请核对背包', None
+        if self.sessions.get(playerId) is not session:
+            return
+        result = {'sessionId': session.sessionId, 'requestId': requestId, 'msg': msg}
+        if info:
+            session.requestId = session.nextRequest()
+            result.update(nextRequestId=session.requestId, infoData=info)
+        else:
+            self._discardSession(playerId)
+        self.NotifyToClient(playerId, modCommon.EventClientIntensifyResult, result)
 
     @staticmethod
     def onUseItem(event):
         playerId, itemDict, useMethod = event["playerId"], event["itemDict"], event["useMethod"]
         is_fruit = itemDict["itemName"] == modCommon.ItemFruit
         is_fade_fruit = itemDict["itemName"] == modCommon.ItemFadeFruit
-        
+
         if useMethod == enum.ItemUseMethodEnum.Eat and (is_fruit or is_fade_fruit):
             compPlayer = compFactory.CreatePlayer(playerId)
             if compPlayer.isSneaking():
                 return
-                
-            level, _ = OriginalLifeFruitServerSystem._getLevelAndChance(itemDict)
-            
+
+            level, _ = upgrade.levelAndChance(itemDict)
+
             compAttr = compFactory.CreateAttr(playerId)
             maxHealth = compAttr.GetAttrMaxValue(enum.AttrType.HEALTH)
-            
+
             if is_fruit:
                 chance = level * 9 + 10
-                import random
                 if chance > random.randint(0, 99):
                     addHealth = (int(2 * (level - 10)) + 2 if level > 10 else 2)
                     compAttr.SetAttrMaxValue(enum.AttrType.HEALTH, maxHealth + addHealth)
@@ -124,83 +146,17 @@ class OriginalLifeFruitServerSystem(serverApi.GetServerSystemCls(), object):
                 compFactory.CreateGame(playerId).SetOneTipMessage(playerId,
                     "§5[褪命之果] 生命衰退！减少了 {} 颗心！ 当前生命上限: {} 颗心".format(int((maxHealth - newHealth)/2), int(newHealth/2)))
 
-    def onUpgrade(self, eventData):
-        playerId = eventData.get('playerId')
-        if not playerId:
-            return
-        compItem = compFactory.CreateItem(playerId)
-        itemDict = compItem.GetPlayerItem(enum.ItemPosType.CARRIED, 0, True)
-        
-        if not itemDict or itemDict.get('newItemName') not in (modCommon.ItemFruit, modCommon.ItemFadeFruit):
-            self.NotifyToClient(playerId, 'EventClientIntensifyResult', {'msg': '§c强化失败：请将果实拿在主手中！'})
-            return
-            
-        is_fade_fruit = itemDict.get('newItemName') == modCommon.ItemFadeFruit
-        level, chance = self._getLevelAndChance(itemDict)
-        if is_fade_fruit:
-            chance = 100
-            
-        fruitCount = itemDict.get('count', 1)
-
-        # Check for blaze powder in inventory
-        findCount = 0
-        for i in range(36):
-            item = compItem.GetPlayerItem(enum.ItemPosType.INVENTORY, i, False)
-            if item and item.get('newItemName') == "minecraft:blaze_powder":
-                findCount += item.get('count', 0)
-                
-        if findCount < fruitCount:
-            self.NotifyToClient(playerId, 'EventClientIntensifyResult', {'msg': '§c强化失败：缺少烈焰粉(需要%d个)！' % fruitCount})
-            return
-            
-        # Consume blaze powder
-        consumeCount = fruitCount
-        for i in range(36):
-            if consumeCount <= 0: break
-            item = compItem.GetPlayerItem(enum.ItemPosType.INVENTORY, i, False)
-            if item and item.get('newItemName') == "minecraft:blaze_powder":
-                c = item.get('count', 0)
-                if c > consumeCount:
-                    compItem.SetInvItemNum(i, c - consumeCount)
-                    consumeCount = 0
-                else:
-                    compItem.SetInvItemNum(i, 0)
-                    consumeCount -= c
-
-        # Calculate success
-        import random
-        success = is_fade_fruit or (chance > random.randint(0, 99))
-        
-        import json
-        if success:
-            level += 1
-            new_chance = 100 if is_fade_fruit else random.randint(10, 100)
-            
-            itemDict['extraId'] = json.dumps({'level': level, 'chance': new_chance})
-            if 'userData' not in itemDict or not isinstance(itemDict['userData'], dict):
-                itemDict['userData'] = {}
-            itemDict['userData']['OriginalLifeFruit.Level'] = {'__type__': 3, '__value__': level}
-            itemDict['userData']['OriginalLifeFruit.Chance'] = {'__type__': 3, '__value__': new_chance}
-            
-            compItem.SpawnItemToPlayerCarried(itemDict, playerId)
-            self.NotifyToClient(playerId, 'EventClientIntensifyResult', {'msg': '§a强化成功！当前等级：§e%d' % level, 'level': level, 'chance': new_chance})
-        else:
-            self.NotifyToClient(playerId, 'EventClientIntensifyResult', {'msg': '§c强化失败！'})
-
     @staticmethod
     def onChat(event):
         playerId, message = event['playerId'], event['message']
         if message == "resetmaxhealth":
             compFactory.CreateAttr(playerId).SetAttrMaxValue(enum.AttrType.HEALTH, 20)
 
-    def registerIntensify(self):
-        canIntensifyData = self.compExtraData.GetExtraData('CatSeedIntensify:CanIntensify') or {}
-        canIntensifyData["originallifefruit:fruit"] = {
-            "consumeItem": {"minecraft:blaze_powder": 1},
-            "itemName": {"minecraft:blaze_powder": "烈焰粉"}
-        }
-        canIntensifyData["originallifefruit:fade_fruit"] = {
-            "consumeItem": {"minecraft:blaze_powder": 1},
-            "itemName": {"minecraft:blaze_powder": "烈焰粉"}
-        }
-        self.compExtraData.SetExtraData('CatSeedIntensify:CanIntensify', canIntensifyData)
+    @staticmethod
+    def registerIntensify():
+        comp = compFactory.CreateExtraData(levelId)
+        key = 'CatSeedIntensify:CanIntensify'
+        data = comp.GetExtraData(key) or {}
+        for fruit in modCommon.Fruits:
+            data[fruit] = {"consumeItem": {upgrade.POWDER: 1}, "itemName": {upgrade.POWDER: "烈焰粉"}}
+        comp.SetExtraData(key, data)

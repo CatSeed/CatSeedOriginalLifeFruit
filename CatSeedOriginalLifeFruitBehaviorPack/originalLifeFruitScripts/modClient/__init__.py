@@ -15,11 +15,14 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
     # 初始化
     def __init__(self, namespace, systemName):
         super(OriginalLifeFruitClientSystem, self).__init__(namespace, systemName)
+        self.intensifyUI = None
+        self.lastSessionId = 0
         self.ListenForEvent(modCommon.ModName, modCommon.ModServerSystemName, modCommon.EventClientOpenIntensifyUI,
                             self, self.onOpenIntensifyUI)
+        self.ListenForEvent(modCommon.ModName, modCommon.ModServerSystemName, modCommon.EventClientIntensifyResult,
+                            self, self.onIntensifyResult)
         self.ListenForEvent(Namespace, SystemName, "UiInitFinished", self, self.onUiInit)
-        self.ListenForEvent(clientApi.GetEngineNamespace(), clientApi.GetEngineSystemName(), "OnScriptTickClient", self,
-                            self.onTick)
+        self.ListenForEvent(Namespace, SystemName, "OnScriptTickClient", self, self.onTick)
         self.hud_visible = False
         self.compFactory = clientApi.GetEngineCompFactory()
         self.enum = clientApi.GetMinecraftEnum()
@@ -49,7 +52,7 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
         itemDict = compItem.GetPlayerItem(self.enum.ItemPosType.CARRIED, 0, False)
 
         should_show = False
-        if is_sneaking and itemDict and itemDict.get("newItemName") in (modCommon.ItemFruit, modCommon.ItemFadeFruit):
+        if is_sneaking and itemDict and itemDict.get("newItemName") in modCommon.Fruits:
             should_show = True
 
         if should_show != self.hud_visible:
@@ -62,9 +65,19 @@ class OriginalLifeFruitClientSystem(clientApi.GetClientSystemCls(), object):
             if isinstance(uiNode, HUD):
                 uiNode.SetScreenVisible(should_show)
 
-    @staticmethod
-    def onOpenIntensifyUI(eventData):
-        clientApi.PushScreen(modCommon.ModName, "OriginalLifeFruitIntensifyUI")
-        uiNode = clientApi.GetUI(modCommon.ModName, "OriginalLifeFruitIntensifyUI")
-        if uiNode and hasattr(uiNode, "onGetUIData"):
-            uiNode.onGetUIData(eventData)
+    def onOpenIntensifyUI(self, eventData):
+        sessionId = eventData.get('sessionId', 0)
+        if sessionId <= self.lastSessionId:
+            return
+        self.lastSessionId = sessionId
+        if self.intensifyUI is None or self.intensifyUI.closing:
+            self.intensifyUI = clientApi.PushScreen(modCommon.ModName, "OriginalLifeFruitIntensifyUI")
+        if isinstance(self.intensifyUI, IntensifyUI):
+            self.intensifyUI.onGetUIData(eventData)
+        else:
+            self.intensifyUI = None
+            self.NotifyToServer(modCommon.EventServerCloseIntensify, {'sessionId': sessionId})
+
+    def onIntensifyResult(self, eventData):
+        if self.intensifyUI is not None:
+            self.intensifyUI.onIntensifyResult(eventData)
